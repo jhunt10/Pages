@@ -81,13 +81,20 @@ func _on_next():
 	if current_panel.name == "End_ComPopContainer": 
 		StoryState.set_story_flag("BookTutorialDone", true)
 		self.queue_free()
-	
+
+
+func _get_highlight_node_space()->Rect2:
+	if highlight_node:
+		var node_space = highlight_node.get_global_rect()
+		return node_space
+	return Rect2(0,0,0,0)
 
 func _draw_extra():
 	if highlight_target == HighlightTargets.Objective:
 		if page_book_slot:
 			var rect = page_book_slot.get_global_rect()
 			draw_rect(rect, Color.BLUE, false, 6)
+	
 	if (highlight_target == HighlightTargets.QueInput # Passives
 		or highlight_target == HighlightTargets.Actions): 
 			for page_slot:PageSlotButton in pages_tab.item_slot_buttons:

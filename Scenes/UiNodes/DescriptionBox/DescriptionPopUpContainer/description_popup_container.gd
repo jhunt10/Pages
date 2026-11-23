@@ -76,17 +76,18 @@ func set_description(
 
 func pin_in_place():
 	pinned = true
+	description_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	close_button.show()
 
 func set_screen_safe_position(pos):
-	var self_rec = get_rect()
+	var self_rec = back_patch.get_rect()
 	var screen_rect = get_viewport_rect().size
 	if pos.x < 0: 
 		pos.x = 0
-	if pos.x > screen_rect.x - self_rec.size.x:
-		pos.x = screen_rect.x - self_rec.size.x
-	if pos.y < 0: 
-		pos.y = 0
+	if pos.x > screen_rect.x - (self_rec.size.x / 2):
+		pos.x = screen_rect.x - (self_rec.size.x / 2)
+	if pos.y - self_rec.size.y < 8: 
+		pos.y = self_rec.size.y + 8
 	if pos.y > screen_rect.y - self_rec.size.y:
 		pos.y = screen_rect.y - self_rec.size.y
 	self.global_position = pos

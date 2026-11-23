@@ -8,7 +8,7 @@ const PriestBGColor = Color("FFEDA0")
 const MageBGColor = Color("E08686")
 
 @export var parent_control:SkillTreeMenu
-@export var background_fill_speed:int = 200
+@export var background_fill_speed:int = 400
 var _target_background_fill_x:int
 var _current_background_fill_x:int = -1
 

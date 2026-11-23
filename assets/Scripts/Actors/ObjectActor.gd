@@ -68,7 +68,7 @@ func get_stat_mods_granted_to_carrier()->Array:
 func _get_object_specific_tags()->Array:
 	var tag_list = []
 	var faction = self.get_faction_key()
-	if faction != "Objects":
+	if faction != "Objects" and faction != "Players":
 		tag_list.append(faction)
 	TagHelper.merge_lists(tag_list, super())
 	#TagHelper.merge_lists(tag_list, pages.get_tags_added_to_actor())
