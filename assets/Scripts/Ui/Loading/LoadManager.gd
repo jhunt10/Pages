@@ -92,8 +92,9 @@ func handle_loaded_scene():
 	if new_node is CombatRootControl:
 		_waiting_for_combat = true
 		_combat_node = new_node
-		_conbat_load_thread = Thread.new()
-		_conbat_load_thread.start(async_load_combat)
+		async_load_combat()
+		#_conbat_load_thread = Thread.new()
+		#_conbat_load_thread.start(async_load_combat)
 		return
 		
 	if new_node is CampMenu:

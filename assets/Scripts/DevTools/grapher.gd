@@ -5,8 +5,8 @@ extends Control
 	set(val):
 		#FileStructureBuilder.create_class_def_files("Priest")
 		print("\nSanity Check")
-		block_sim()
-		#FileStructureBuilder.DoThing()
+		#block_sim()
+		FileStructureBuilder.DoThing()
 		#var arr = []
 		#for y in range(-4,5):
 			#for x in range(-4,5):

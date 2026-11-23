@@ -11,14 +11,35 @@ static func DoThing():
 	#format_def_files()
 	#update_def_files()
 	#tags_check()
-	everything_to_csv()
+	#everything_to_csv()
 	#build_mermaid_def_chart()
 	#create_class_def_files("Rogue")
 	#rename_test_files()
 	#output_descriptions()
 	#intake_descriptions()
 	#build_gd_tree()
+	search_files()
 	pass
+
+static func search_files():
+	#var sufixes = ["_PageDefs", "_ItemDefs", "_ActorDefs", "_EffectDefs"]
+	#var files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
+	#var bad_files = []
+	#for file:String in files:
+		#var match_sufix = false
+		#var file_name = file.trim_suffix(".def")
+		#for suf in sufixes:
+			#if file_name.ends_with(suf):
+				#match_sufix = true
+				#break
+		#if not match_sufix:
+			#print(file)
+			#bad_files.append(file)
+	#print("Count: " + str(bad_files.size()))
+	var json_files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json")
+	for file:String in json_files:
+		print(file)
+	print("Count: " + str(json_files.size()))
 
 ## Get all tags from everything and output tags that aren't in TagsDef 
 static func tags_check():

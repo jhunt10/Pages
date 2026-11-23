@@ -419,6 +419,39 @@ func _load_objects_saved_data(saved_datas:Dictionary, purge_data:bool=true):
 		object.load_data(save_data)
 
 
+static func _search_for_resource(path:String, sufix:String):
+	var out_list = []
+	var rec_search_list = []
+	
+	var files := ResourceLoader.list_directory(path)
+	print("\nSearching File: " + path)
+	print(files)
+	if files.size() > 0:
+		for sub_file in files:
+			# Is another directory
+			if sub_file.ends_with('/'):
+				rec_search_list.append(sub_file)
+			# Is file we're looking for
+			if sub_file.ends_with(sufix):
+				out_list.append(path.path_join(sub_file))
+	
+	#var dir = DirAccess.open(path)
+	#if dir:
+		#dir.list_dir_begin()
+		#var file_name:String = dir.get_next()
+		#while file_name != "":
+			#var full_path = path.path_join(file_name)
+			#
+			#
+			#if dir.current_is_dir():
+			#file_name = dir.get_next()
+	#else:
+		#printerr("BaseObjectLibrary._search_for_files: An error occurred when trying to access the path '%s'." % [path])
+	for rec_search_dir in rec_search_list:
+		out_list.append_array(_search_for_files(path.path_join(rec_search_dir), sufix))
+	return out_list
+
+
 ## Recursivly search directory for files with object_file_sufix.
 ## Appends full path of found files to out_list.
 static func _search_for_files(path:String,  sufix:String):
