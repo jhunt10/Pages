@@ -1,0 +1,136 @@
+{
+	"OldWand": {
+		"!ObjectScript": "res://assets/Scripts/Items/Equipment/Tools/BaseWeaponEquipment.gd",
+		"#ObjDetails": {
+			"Description": "A training wand made for practice and well used. Old, but still works.",
+			"DisplayName": "Old Wand",
+			"LargeIcon": "Sprites/OldWand.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/OldWand.png",
+			"SnippetDesc": "A mage's old Wand.",
+			"Tags": [
+				"Weapon",
+				"Wand"
+			],
+			"Taxonomy": [
+				"Item",
+				"Equipment",
+				"Tool",
+				"Weapon"
+			]
+		},
+		"EquipmentData": {
+			"EquipSlot": "Weapon",
+			"Requirments": {
+				"ReqStats": {}
+			},
+			"StatMods": {
+				"AttackBonus": {
+					"ModType": "Add",
+					"StatName": "MagAttack",
+					"Value": 10.0
+				}
+			}
+		},
+		"ItemData": {
+			"Rarity": "Mundane",
+			"Value": 50.0
+		},
+		"WeaponData": {
+			"AttackData": {
+				"AttackDetails": {
+					"AccuracyMod": 1.0,
+					"AttackVfxData": {
+						"RandomOffsets": [
+							0.0,
+							0.0
+						],
+						"ScenePath": "res://assets/Scripts/VFXs/BulletVfxs/bullet_vfx_node.tscn",
+						"SpriteName": "Sprites/Wand_Missile.png",
+						"SpriteSheetHight": 1.0,
+						"SpriteSheetWidth": 1.0,
+						"Velocity": 200.0
+					},
+					"PotencyMod": 1.0
+				},
+				"AttackTags": [
+					"Weapon",
+					"Range",
+					"Magical"
+				],
+				"DamageDatas": {
+					"WeaponDamage": {
+						"AtkPwrBase": 80.0,
+						"AtkPwrRange": 20.0,
+						"AtkStat": "MagAttack",
+						"DamageType": "Fire",
+						"DamageVfxKey": "Fire_DamageEffect",
+						"DefenseType": "Ward"
+					}
+				},
+				"EffectDatas": {
+
+				},
+				"TargetParams": {
+					"LineOfSight": true,
+					"TargetArea": "[[-1,1],[0,1],[1,1],[-1,2],[0,2],[1,2]]",
+					"TargetType": "Actor"
+				}
+			},
+			"IsRanged": true,
+			"WeaponClass": "Light",
+			"WeaponSpriteData": {
+				"Offset": [
+					0.0,
+					0.0
+				],
+				"Rotation": -45.0,
+				"WeaponAnimation": "Raise"
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"OldMageOrb": {
+		"!ObjectScript": "res://assets/Scripts/Items/Equipment/Tools/BaseToolEquipment.gd",
+		"#ObjDetails": {
+			"Description": "A common tool used by many new mages for focusing magic. Old, but still works.",
+			"DisplayName": "Old Orb",
+			"LargeIcon": "Sprites/OldOrb.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/OldOrb.png",
+			"SnippetDesc": "A mage's old focusing Orb.",
+			"Tags": [
+				"Equipment",
+				"OffHand",
+				"Focus"
+			],
+			"Taxonomy": [
+				"Item",
+				"Equipment",
+				"Tool",
+				"Focus"
+			]
+		},
+		"EquipmentData": {
+			"EquipSlot": "OffHand",
+			"Requirments": {
+				"ReqStats": {}
+			},
+			"SpriteData": {
+				"SpriteSheet": "Sprites/OldOrb_SpriteSheet.png"
+			},
+			"StatMods": {
+				"IntelligenceBonus": {
+					"ModType": "Add",
+					"StatName": "MagAttack",
+					"Value": 5.0
+				}
+			}
+		},
+		"ItemData": {
+			"Rarity": "Mundane",
+			"Value": 50.0
+		},
+		"_DefVersion": "1"
+	}
+}

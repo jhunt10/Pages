@@ -1,0 +1,785 @@
+{
+	"ArmorBreak_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseInflictAttack",
+		"#ObjDetails": {
+			"Description": "Make a @@#Color:Red:Inflicting Attack@@ against an @@#TrgParm:TargetParam:TargetType@@ in range, attempting to apply @@#EftData:InflictEffect:DisplayName@@ for @@#EftData:InflictEffect:Duration@@.\n\n-\"Not so Armored now?\"",
+			"DisplayName": "Armor Break",
+			"LargeIcon": "Effects/Sprites/ArmorBreak_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Effects/Sprites/ArmorBreak_Icon.png",
+			"SnippetDesc": "Break Armor",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Phy",
+				"Clip": 4.0,
+				"Cost": 1.0
+			},
+			"AttackDetails": {
+				"AttackVfxData": {
+					"ScenePath": "res://Scenes/VFXs/ArmorBreak/armor_break_vfx_node.tscn"
+				}
+			},
+			"SubActions":{
+				"WeaponMotionAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Motion.gd",
+					"#FrameIndex": 11.0,
+					"#SubIndex": 0.0,
+					"MainHand": true,
+					"OffHand": "Never"
+				},
+				"WeaponReadyAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Ready.gd",
+					"#FrameIndex": 5.0,
+					"#SubIndex": 0.0,
+					"Animation": "Forward",
+					"MainHand": true,
+					"OffHand": "Never"
+				}
+			},
+			"EffectDatas": {
+				"InflictEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 2.0
+							}
+						}
+					},
+					"EffectKey": "ArmorBreakDebuff"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"BeDeadly_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseApplySelfBuffAction",
+		"#ObjDetails": {
+			"DisplayName": "Be Deadly",
+			"LargeIcon": "Effects/Sprites/BeDeadly_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Effects/Sprites/BeDeadly_Icon.png",
+			"SnippetDesc": "Jack be dead",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"EffectDatas": {
+				"ApplyEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 2.0
+							}
+						}
+					},
+					"EffectKey": "BeDeadly_Effect"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"BeNimble_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseApplySelfBuffAction",
+		"#ObjDetails": {
+			"DisplayName": "Be Nimble",
+			"Description": "Apply @@#EftData:ApplyEffect@@ to @@#TrgParm:TargetParam:TargetType@@ for @@#EftData:ApplyEffect:Duration@@.\n\n\"Jack be nimble...\"",
+			"LargeIcon": "Effects/Sprites/BeNimble_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Effects/Sprites/BeNimble_Icon.png",
+			"SnippetDesc": "Jack be Nimble",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"EffectDatas": {
+				"ApplyEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 2.0
+							}
+						}
+					},
+					"EffectKey": "BeNimble_PageEffect"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"_OLD_BeQuick_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseApplySelfBuffAction",
+		"#ObjDetails": {
+			"DisplayName": "Be Quick",
+			"LargeIcon": "Effects/Sprites/BeQuick_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Effects/Sprites/BeQuick_Icon.png",
+			"SnippetDesc": "Jack be Quick",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"EffectDatas": {
+				"ApplyEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 2.0
+							}
+						}
+					},
+					"EffectKey": "BeQuick_PageEffect"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"CoupDeGraceAttackAction": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "BasicWeaponAttack_ActionPage",
+		"#ObjDetails": {
+			"Description": "Make a @@#Color:Red:Weapon Attack@@ against an @@#Color:Red:Actor@@ with less than @@#Color:Red:30% Max Hp@@, dealing an automatic @@#Tag:Crit@@ for @@#DmgData:WeaponDamage@@ on hit.",
+			"DisplayName": "Coup De Grace",
+			"LargeIcon": "Sprites/AttackCritical_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/AttackCritical_Icon.png",
+			"SnippetDesc": "Make a special Weapon Attack",
+			"Tags": [
+				"Attack",
+				"WpnAtk"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Phy",
+				"Clip": 4.0,
+				"Cost": 1.0
+			},
+			"AttackDetails": {
+				"AccuracyMod": 0.5,
+				"AutoCrit": true,
+				"PotencyMod": 1.0
+			},
+			"DamageDatas": {
+				"WeaponDamage": {
+					"DisplayAsCrit": true,
+					"WeaponFilter": {
+						"FallbackToUnarmed": true,
+						"IncludeSlots": [
+							"Primary",
+							"OffHand"
+						],
+						"LimitRangeMelee": "MatchPrimary"
+					}
+				}
+			},
+			"Preview": {
+				"OverlaySprite": "Sprites/AttackCritical_Overlay.png"
+			},
+			"TargetParams": {
+				"WeaponParamOverride": {
+					"TargetConditions": {
+						"HealthPercentBelow": 0.3
+					}
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"DoubleAttack_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"#ObjDetails": {
+			"Description": "Make one @@#Tag:Quick@@ and one @@#Tag:Slow@@ @@#Tag:WpnAtk:Weapon Attacks@@ against an @@#Color:Red:Enemy@@ for @@#DmgData:WeaponDamage@@ each.",
+			"DisplayName": "Double Attack",
+			"LargeIcon": "Sprites/AttackDouble_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/AttackDouble_Icon.png",
+			"SnippetDesc": "Make two Weapon Attacks",
+			"Tags": [
+				"Attack",
+				"WpnAtk",
+				"Quick",
+				"Slow"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Phy",
+				"Clip": 8,
+				"Cost": 1
+			},
+			"DamageDatas": {
+				"WeaponDamage": {
+					"AtkPwrScale": 0.75,
+					"WeaponFilter": {
+						"FallbackToUnarmed": true,
+						"IncludeSlots": [
+							"Primary",
+							"OffHand"
+						],
+						"LimitRangeMelee": "MatchPrimary"
+					}
+				},
+				"WeaponDamage2": {
+					"AtkPwrScale": 0.75,
+					"WeaponFilter": {
+						"FallbackToUnarmed": true,
+						"IncludeSlots": [
+							"Primary",
+							"OffHand"
+						],
+						"LimitRangeMelee": "MatchPrimary"
+					}
+				}
+			},
+			"Preview": {
+				"OverlaySprite": "Sprites/AttackDouble_Overlay.png",
+				"PreviewDamageKeys": [
+					"WeaponDamage",
+					"WeaponDamage2"
+				],
+				"PreviewTargetKey": "Weapon",
+				"UseEquipmentIcon": "MainHand"
+			},
+			"SubActions": {
+				"Attack1": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Attacks/SubAct_Attack.gd",
+					"#FrameIndex": 7.0,
+					"#SubIndex": 2.0,
+					"DamageKey": "WeaponDamage",
+					"TargetKey": "Target1"
+				},
+				"Attack2": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Attacks/SubAct_Attack.gd",
+					"#FrameIndex": 15.0,
+					"#SubIndex": 0.0,
+					"DamageKey": "WeaponDamage",
+					"TargetKey": "Target1"
+				},
+				"GetTarget": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Targeting/SubAct_GetTarget.gd",
+					"#FrameIndex": 7.0,
+					"#SubIndex": 0.0,
+					"AllowAlreadyTargeted": false,
+					"AllowAutoTarget": true,
+					"SetTargetKey": "Target1",
+					"TargetParamKey": "Weapon"
+				},
+				"PayCost": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Misc/SubAct_PayCost.gd",
+					"#FrameIndex": 7.0,
+					"#SubIndex": 1.0
+				},
+				"WeaponMotionAnimation1": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Motion.gd",
+					"#FrameIndex": 7.0,
+					"#SubIndex": 3.0,
+					"AnimationSpeed": 2.0,
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				},
+				"WeaponMotionAnimation2": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Motion.gd",
+					"#FrameIndex": 15.0,
+					"#SubIndex": 1.0,
+					"AnimationSpeed": 2.0,
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				},
+				"WeaponReadyAnimation1": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Ready.gd",
+					"#FrameIndex": 0.0,
+					"#SubIndex": 0.0,
+					"Animation": "Default",
+					"AnimationSpeed": 2.0,
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				},
+				"WeaponReadyAnimation2": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Ready.gd",
+					"#FrameIndex": 11.0,
+					"#SubIndex": 0.0,
+					"Animation": "Default",
+					"AnimationSpeed": 2.0,
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"Dodge_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseApplySelfBuffAction",
+		"#ObjDetails": {
+			"DisplayName": "Dodge",
+			"Description": "Ready yourself and gain @@#EftData:ApplyEffect:Name@@ until the start of your next @@#Color:Red:Turn@@.\n\n@@#EftData:ApplyEffect:Description@@",
+			"LargeIcon": "Effects/Sprites/Dodge_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Effects/Sprites/Dodge_Icon.png",
+			"SnippetDesc": "Dodge until next Action.",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"EffectDatas": {
+				"ApplyEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 1.0
+							}
+						}
+					},
+					"EffectKey": "DodgeEffect"
+				}
+			},
+			"SubActions": {
+				"FlashText": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_FlashText.gd",
+					"#FrameIndex": 3.0,
+					"#SubIndex": 0.0,
+					"Color": "[0.5,1,0.5,1]",
+					"FlashTextData": {
+						"EndTime": 0.5,
+						"LockVert": true
+					},
+					"Text": "Dodge"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"GetBehind_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"#ObjDetails": {
+			"Description": "Select an @@#Color:Red:Actor@@ in range and @@#Tag:Teleport@@ to the @@#Color:Red:Spot@@ dirrectly @@#Tag:Behind@@ them.\n\n-\"It's nothing personnel\"",
+			"DisplayName": "Get Behind",
+			"LargeIcon": "Sprites/Behind_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/Behind_Icon.png",
+			"SnippetDesc": "Teleport behind the target",
+			"Tags": [
+				"Teleport"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Abn",
+				"Clip": 2.0,
+				"Cost": 1.0
+			},
+			"Preview": {
+				"PreviewTargetKey": "TargetParam"
+			},
+			"SubActions": {
+				"GetTarget": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Targeting/SubAct_GetTarget.gd",
+					"#FrameIndex": 8.0,
+					"#SubIndex": 0.0,
+					"AllowAutoTarget": false,
+					"SetTargetKey": "Target1",
+					"TargetParamKey": "TargetParam"
+				},
+				"CheckTeleportDest": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Movement/SubAct_CheckTeleportDest.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 0,
+					"DestRelativePos": "[0, 1, 0, 0]",
+					"TargetDestKey": "Target1"
+				},
+				"PayCost": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Misc/SubAct_PayCost.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 1
+				},
+				"StartTeleportAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_TeleportAnimation_Start.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 2
+				},
+				"Teleport": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Movement/SubAct_Teleport.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 3,
+					"DestRelativePos": "[0, 1, 0, 0]",
+					"TargetDestKey": "Target1"
+				},
+				"EndTeleportAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_TeleportAnimation_Start.gd",
+					"#FrameIndex": 12,
+					"#SubIndex": 0
+				}
+			},
+			"TargetParams": {
+				"TargetParam": {
+					"LineOfSight": true,
+					"TargetArea": "[[-1,2],[0,2],[1,2],[-1,1],[0,1],[1,1]]",
+					"TargetType": "Actor"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Rare",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"JumpOver_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"#ObjDetails": {
+			"Description": "@@#Tag:Teleport@@ forward two @@#Color:Red:Spots@@\n\n-\"If you can jump a candle, you can jump a tree.\"",
+			"DisplayName": "Jump Over",
+			"LargeIcon": "Sprites/JumpOver_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/JumpOver_Icon.png",
+			"SnippetDesc": "Teleport Forward two spots",
+			"Tags": [
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Abn",
+				"Clip": 2.0,
+				"Cost": 1.0
+			},
+			"Preview": {
+				"PreviewMoveOffset": "[0, -2, 0, 0]"
+			},
+			"SubActions": {
+				"CheckTeleportDest": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Movement/SubAct_CheckTeleportDest.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 0,
+					"RelativePos": "[0, -2, 0, 0]"
+				},
+				"PayCost": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Misc/SubAct_PayCost.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 1
+				},
+				"StartTeleportAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_TeleportAnimation_Start.gd",
+					"#FrameIndex": 11,
+					"#SubIndex": 2
+				},
+				"Move": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Movement/SubAct_Move.gd",
+					"#FrameIndex": 11.0,
+					"#SubIndex": 3,
+					"MovementType": "Telport",
+					"PlayWalkin": false,
+					"RelativePos": "[0, -2, 0, 0]"
+				},
+				"EndTeleportAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_TeleportAnimation_Start.gd",
+					"#FrameIndex": 12,
+					"#SubIndex": 0
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Mundane",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"PocketSand_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseInflictAttack",
+		"#ObjDetails": {
+			"Description": "Make a @@#Tag:Inflict:Inflicting Attack@@ against an @@#TrgParm:TargetParam:TargetType@@ in range, and apply @@#EftData:InflictEffect:Link@@ for @@#EftData:InflictEffect:Duration@@.\n\n-\"Pocket Sand!\"",
+			"DisplayName": "Pocket Sand",
+			"LargeIcon": "Sprites/PocketSand_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/PocketSand_Icon.png",
+			"SnippetDesc": "Pocket Sand!",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Phy",
+				"Clip": 6.0,
+				"Cost": 1.0
+			},
+			"AttackDetails": {
+				"AccuracyMod": 1.0,
+				"AttackVfxData": {
+					"AnimationName": "4_sprites_250ms_frames_loop",
+					"AnimationSpeed": 8.0,
+					"RandomOffsets": [
+						0.0,
+						0.0
+					],
+					"ScenePath": "res://assets/Scripts/VFXs/BulletVfxs/bullet_vfx_node.tscn",
+					"SpriteName": "SpriteSheets/Sand_Missile.png",
+					"SpriteSheetHight": 2.0,
+					"SpriteSheetWidth": 2.0,
+					"Velocity": 150.0
+				},
+				"AttackVfxKey": "",
+				"PotencyMod": 1.0
+			},
+			"EffectDatas": {
+				"InflictEffect": {
+					"EffectDataDef": {
+						"EffectDetails": {
+							"DurationData": {
+								"BaseDuration": 5.0
+							}
+						}
+					},
+					"EffectKey": "AilmentBlind"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	},
+	"ThrowKnife_PageItem": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
+		"!ParentKey": "#BaseRangedAttack",
+		"#ObjDetails": {
+			"Description": "Throw a small knife making a @@#Tag:Ranged:Ranged Attack@@ against an @@#TrgParm:TargetParam:TargetType@@, dealing @@#DmgData:RangedDamage@@ on hit.",
+			"DisplayName": "Throw Knife",
+			"LargeIcon": "Sprites/ThrowKnife_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/ThrowKnife_Icon.png",
+			"SnippetDesc": "Shoot a knife.",
+			"Tags": [],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Action"
+			]
+		},
+		"ActionData": {
+			"AmmoData": {
+				"AmmoType": "Phy",
+				"Clip": 8.0,
+				"Cost": 1.0
+			},
+			"AttackDetails": {
+				"AttackVfxData": {
+					"Scale": 2.0,
+					"SpriteName": "SpriteSheets/ThrowKnife_Missile.png"
+				}
+			},
+			"DamageDatas": {
+				"RangedDamage": {
+					"AtkPwrBase": 80.0,
+					"AtkPwrRange": 20.0,
+					"AtkPwrScale": 1.0,
+					"AtkStat": "PhyAttack",
+					"BaseDamage": 0.0,
+					"DamageType": "Pierce",
+					"DamageVfxKey": "AUTO",
+					"DefenseType": "AUTO"
+				}
+			},
+			"SubActions": {
+				"WeaponMotionAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Motion.gd",
+					"#FrameIndex": 11.0,
+					"#SubIndex": 0.0,
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				},
+				"WeaponReadyAnimation": {
+					"!SubActionScript": "res://assets/Scripts/Actions/SubActions/Animations/SubAct_ActionAnimation_Ready.gd",
+					"#FrameIndex": 5.0,
+					"#SubIndex": 0.0,
+					"Animation": "Default",
+					"MainHand": true,
+					"OffHand": "OnlyIfDuel"
+				}
+			}
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Common",
+			"Value": 50.0
+		},
+		"PageData": {
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "Match"
+			},
+			"SourceTitle": "Rogue"
+		},
+		"_DefVersion": "1"
+	}
+}

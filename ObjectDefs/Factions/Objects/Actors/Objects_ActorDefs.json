@@ -1,0 +1,330 @@
+{
+	"#BaseObjectActor": {
+		"!ObjectScript": "res://assets/Scripts/Actors/ObjectActor.gd",
+		"!ParentKey": "#BaseActor",
+		"#ObjDetails": {
+			"Description": "The base Actor for non-Actor Map Objects. Great architecture me!",
+			"DisplayName": "#BaseObjectActor",
+			"LargeIcon": "Sprites/Barrel_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Barrel_Icon.png",
+			"SnippetDesc": "base non-Actor objects",
+			"Tags": [
+				"Object"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object",
+				"Rooted"
+			]
+		},
+		"ActorData": {
+			"DropItemsSet": {},
+			"ExpValue": 0.0,
+			"Faction": "Objects",
+			"IsAdirectional": true,
+			"IsTitleLess": true,
+			"MoneyValue": 0.0,
+			"Stats": {
+				"Armor": 0,
+				"Awareness": 0,
+				"BlockChance": 0,
+				"BlockMod": 0,
+				"Evasion": -1,
+				"HealthMax": 1,
+				"Mass": 10,
+				"PPR": 0,
+				"Resistance:Light": 0,
+				"Speed": 0
+			}
+		},
+		"ImmuneToEffects": [
+			"AilmentBlind",
+			"AilmentPoisoned",
+			"AilmentBleed",
+			"AilmentStun"
+		],
+		"ScenePath": "res://Scenes/Combat/MapObjects/Actors/SimpleActorNode/simple_actor_node.tscn",
+		"SpriteData": {
+			"SpriteSheet": "Sprites/Barrel_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"AlterActor": {
+		"!ObjectScript": "res://ObjectDefs/Factions/Objects/Actors/Scenes/Alter/AlterActor.gd",
+		"!ParentKey": "#BaseActor",
+		"#ObjDetails": {
+			"Description": "Description",
+			"DisplayName": "Alter",
+			"LargeIcon": "Sprites/Alter_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Alter_Icon.png",
+			"SnippetDesc": "an alter",
+			"Tags": [
+				"Object",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ScenePath": "res://Scenes/Combat/MapObjects/Actors/SimpleActorNode/simple_actor_node.tscn",
+		"SpriteData": {
+			"SpriteFrameWH": [
+				1.0,
+				1.0
+			],
+			"SpriteOffset": [
+				16.0,
+				0.0
+			],
+			"SpriteSheet": "Sprites/Alter_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"BarrelActor": {
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "@@#Color:Red:Barrels@@ were first invented as a subsite for @@#Color:Red:Pinatas@@ during the @@#Color:Red:Great Papier-Mache Wars@@. But failed to find popularity among @@#Color:Grey:Children@@ due to their boring design and difficulty to break.\n\nAfter the extinction of @@#Color:Grey:Children@@ and resulting end to all birthday parties, people have found them useful for storing @@#Tag:Supplies@@ and providing a rustic feel.\n\nSome more nostalgic adventurers still prefer to use them for their original purpose.",
+			"DisplayName": "Barrel",
+			"LargeIcon": "Sprites/Barrel_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Barrel_Icon.png",
+			"SnippetDesc": "a barrel",
+			"Tags": [
+				"Object"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ActorData": {
+			"DropItemsSet": {
+				"Gen_Ammo": 1.0,
+				"HealthPotionL": 1.0,
+				"HealthPotionM": 5.0,
+				"HealthPotionS": 10.0,
+				"Mag_Ammo": 10.0,
+				"Phy_Ammo": 10.0
+			}
+		},
+		"ScenePath": "res://Scenes/Combat/MapObjects/Actors/SimpleActorNode/simple_actor_node.tscn",
+		"SpriteData": {
+			"SpriteFrameWH": [
+				12.0,
+				4.0
+			],
+			"SpriteOffset": [
+				0.0,
+				-16.0
+			],
+			"SpriteSheet": "Sprites/Barrel_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"CrateActor": {
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "@@#Color:Red:Crates@@ are like the older more mature sibling of @@#Color:Red:Barrels@@. While @@#Color:Red:Barrels@@ are off rolling down hills and filling themselves with beer, @@#Color:Red:Crates@@ are working diligently storing items in warehouses and working as makeshift tables.\n\nMany of the more euclidean minded folks will argue that @@#Color:Red:Crates@@ are superior due to their greater volume and packability. But honestly if you're just breaking them it's all them same.",
+			"DisplayName": "Crate",
+			"LargeIcon": "Sprites/Crate_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Crate_Icon.png",
+			"SnippetDesc": "a crate",
+			"Tags": [
+				"Object"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ActorData": {
+			"DropItemsSet": {
+				"Gen_Ammo": 1.0,
+				"HealthPotionL": 1.0,
+				"HealthPotionM": 5.0,
+				"HealthPotionS": 10.0,
+				"Mag_Ammo": 10.0,
+				"Phy_Ammo": 10.0
+			}
+		},
+		"ScenePath": "res://Scenes/Combat/MapObjects/Actors/SimpleActorNode/simple_actor_node.tscn",
+		"SpriteData": {
+			"SpriteFrameWH": [
+				12.0,
+				4.0
+			],
+			"SpriteOffset": [
+				0.0,
+				-16.0
+			],
+			"SpriteSheet": "Sprites/Crate_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"LeverActor": {
+		"!ObjectScript": "res://ObjectDefs/Factions/Objects/Actors/Scenes/Lever/LeverActor.gd",
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "In an age where buttons and switches have dominated the mechanical control market, many consumers find they've been looking for a more reliable solution. They've been looking for @@#Color:Red:The Lever@@!\n\nSuperior to the switch in both durability and dramatic effect, the @@#Color:Red:Levels@@ can be flipped with even the toughest of @@#Tag:Attack:Attacks@@ or @@#Tag:Collision:Collisions@@, and stay @@#Tag:Rooted@@. Each comes standard with our patented @@#Color:Blue:Flip-Once@@ safe-guard, so you'll rest easy knowing it stays flipped.\n\nWhether you're a scientist bring life to your homemade monster, or a trolly driver looking to minimise casualties, you can trust a @@#Color:Red:Level@@ to let @@#Color:Blue:The World@@ know you did something.",
+			"DisplayName": "Lever",
+			"LargeIcon": "Sprites/Lever_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Lever_Icon.png",
+			"SnippetDesc": "a lever",
+			"Tags": [
+				"Object",
+				"Lever",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ScenePath": "Scenes/Lever/lever_actor_node.tscn",
+		"SpriteData": {
+			"SpriteFrameWH": [
+				1.0,
+				1.0
+			],
+			"SpriteOffset": [
+				0.0,
+				0.0
+			],
+			"SpriteSheet": "Sprites/Lever_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"SilverChestActor": {
+		"!ObjectScript": "res://ObjectDefs/Factions/Objects/Actors/Scenes/Chest/ChestActor.gd",
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "@@#Color:Red:Chests@@ are one of the greatest mystories of @@#Color:Blue:The World@@. They appear in remote locations, open with the slightest @@#Color:Red:Attack@@, then disapear leaving behind only a single @@#Color:Blue:Item@@.\n\nMany have speculated about thier origin.\nWho builds them? Who fills them? Are they a reward from @@#Color:Blue:Heaven@@ or temptation from @@#Color:Blue:Hell@@?\n\nThese are the things that we will never know.\n\n@@#Color:Grey:Dev Note\\: Every Chest is a baby Mimic, but they never get to level up because they spawn with 1 HP and everyone opens boxes by hitting them \\:(@@",
+			"DisplayName": "Silver Chest",
+			"LargeIcon": "Sprites/ChestSilver_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/ChestSilver_Icon.png",
+			"SnippetDesc": "a chest",
+			"Tags": [
+				"Object",
+				"Chest",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ScenePath": "Scenes/Chest/chest_actor_node.tscn",
+		"SpriteData": {
+			"SpriteSheet": "Sprites/ChestSilver_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"GoldChestActor": {
+		"!ObjectScript": "res://ObjectDefs/Factions/Objects/Actors/Scenes/Chest/ChestActor.gd",
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "While @@#Color:Red:Silver Chest@@ may be common enough, only ancient legends tell of the elusive @@#Color:Red:Gold Chest@@.\n\nThese prized containers are said to hold the rarest of @@#Color:Red:Loot@@, but will only spawn in the presence of the fabled @@#Color:Blue:Heros@@ and once claimed, shall never spawn again.",
+			"DisplayName": "Gold Chest",
+			"LargeIcon": "Sprites/Chest_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Chest_Icon.png",
+			"SnippetDesc": "a chest",
+			"Tags": [
+				"Object",
+				"Chest",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ScenePath": "Scenes/Chest/chest_actor_node.tscn",
+		"SpriteData": {
+			"SpriteSheet": "Sprites/Chest_SpriteSheet.png"
+		},
+		"_DefVersion": "1"
+	},
+	"ShrineActor": {
+		"!ObjectScript": "res://ObjectDefs/Factions/Objects/Actors/Scenes/Shrine/SpawnerActor.gd",
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"Description": "These @@#Color:Red:Shrines@@ serve as a protective barrier guarding the old entrance to @@#Color:Blue:The City@@.\n\nConcerned by the prospect of @@#Color:Red:Monsters@@ attacking through @@#Color:Blue:The Cave@@ connected to @@#Color:Blue:The Sewers@@, @@#Color:Blue:The Military@@ asked @@#Color:Blue:The Church@@ to erect a magical barrier.\n\nThe @@#Color:Red:Priests@@ at @@#Color:Blue:The Church@@ didn't want to addmit they couldn't do that (since it's more of a @@#Color:Red:Mage@@ thing), so instead they built @@#Color:Red:Shrines@@ to summon @@#Color:Red:Zombies@@ as guards.\n\nTampering with these @@#Color:Red:Shrines@@ is a capital offence punishable by life in prison or penalty of death. Which is kind of the same thing.",
+			"DisplayName": "Shrine",
+			"LargeIcon": "Sprites/Shrine_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Shrine_Icon.png",
+			"SnippetDesc": "a shrine",
+			"Tags": [
+				"Object",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ScenePath": "Scenes/Shrine/shrine_actor_node.tscn",
+		"SpriteFrameWH": [
+			7.0,
+			1.0
+		],
+		"SpriteOffset": [
+			0.0,
+			-16.0
+		],
+		"SpriteSheet": "Sprites/Shrine_SpriteSheet.png",
+		"_DefVersion": "1"
+	},
+	"StalagmiteActor": {
+		"!ParentKey": "#BaseObjectActor",
+		"#ObjDetails": {
+			"DisplayName": "Stalagmite",
+			"Description": "@@#Color:Red:Stalagmites@@ are rock formations that rises from the floor of @@#Color:Blue:The Cave@@ through the accumulation of minerals in one @@#Color:Blue:Spot@@. While made of natural stone, they are actually quite brittle and occationally contain @@#Color:Blue:Items@@ for some reason.\n\nResearchers at @@#Color:Blue:The Collage@@ theorize that @@#Color:Red:Stalagmites@@ are formed by the dripping of mineral rich water from @@#Color:Grey:Stalactites@@ attached to the ceiling of @@#Color:Blue:The Cave@@. But these theories can not be confirmed as no one has ever observed this so called \"ceiling\".",
+			"LargeIcon": "Sprites/Stalagmite_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/Stalagmite_Icon.png",
+			"SnippetDesc": "a stalagmite",
+			"Tags": [
+				"Object",
+				"Rooted"
+			],
+			"Taxonomy": [
+				"Actor",
+				"Object"
+			]
+		},
+		"ActorData": {
+			"DropItemsSet": {
+				"": 50.0,
+				"Gen_Ammo": 1.0,
+				"HealthPotionL": 1.0,
+				"HealthPotionM": 5.0,
+				"HealthPotionS": 10.0,
+				"Mag_Ammo": 10.0,
+				"Phy_Ammo": 10.0
+			},
+			"ExpValue": 0.0,
+			"Faction": "Objects",
+			"IsAdirectional": true,
+			"MoneyValue": 0.0
+		},
+		"ScenePath": "res://Scenes/Combat/MapObjects/Actors/SimpleActorNode/simple_actor_node.tscn",
+		"SpriteFrameWH": [
+			12.0,
+			4.0
+		],
+		"SpriteOffset": [
+			0.0,
+			-12.0
+		],
+		"SpriteSheet": "Sprites/Rocks_SpriteSheet.png",
+		"_DefVersion": "1"
+	}
+}

@@ -1,0 +1,101 @@
+{
+	"SlimeBase_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "@@#Color:Red:Slimes@@ are gelatinous blobs of biological paradoxes, and general inconveniences. \n\nTheir malleable forms lack any @@#Stat:Armor@@, yet still possess high @@#Tag:Resistance@@ to all forms of @@#Tag:Physical@@ damage. And with no eyes so speak of, they register as @@#Tag:NonDir:Non-Directional@@, and are immune to @@#EftDef:AilmentBlind:Link@@ (sorry, @@#Color:Blue:Rogue@@).\n\nDispite these abnormalities, researchers have been able to prove that @@#Color:Red:Slimes@@ will die if you stab them enough, and thus, meet the scientific definition of \"Life\". But the council still does not grant them the @@#Color:Blue:Tag@@ of @@#Tag:Living@@.",
+			"DisplayName": "Slime",
+			"LargeIcon": "Sprites/BlueSlime_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/BlueSlime_Icon.png",
+			"SnippetDesc": "Slime Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Slime"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"PhyAttack": 15,
+				"HealthMax": 30,
+				"Armor": 0,
+				"Ward": 0,
+				"Speed": 50,
+				"Mass": 30,
+				"Accuracy": 90,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 3,
+				"Resistance:Blunt": 50.0,
+				"Resistance:Crash": 50.0,
+				"Resistance:Pierce": 50.0,
+				"Resistance:Slash": 50.0,
+				"Resistance:Light": 0.0,
+				"Awareness": 5.0,
+				"MinStat:Awareness": 5.0
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"SlimePoison_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "SlimeBase_TitlePage",
+		"#ObjDetails": {
+			"Description": "With a high tolerance to toxins and poor personal hygiene, @@#Color:Red:Slimes@@ often become polluted with whatever is in their environment. If this includes material with strong @@#Tag:Magical:Magical Energy@@, the @@#Color:Blue:PAGE@@ System appears to misinterpret the @@#Color:Red:Slime@@ as being made of the given material.\nAt that point, the @@#Color:Red:Slime@@ will alter it's color to conform to cultural norms.\n\n@@#Color:Red:Green Slimes@@ have absorbed large amounts of poisonous plants, toxic waste, and internet comment sections. Any contact with their surface is recognized as @@#Color:DmgColor:Poison:Poison Damage@@ and can be potent enough to inflict a @@#EftDef:AilmentPoisoned:Link@@ status upon the idiot who touched a @@#Color:Red:Poison Slime@@ with their bare hands.",
+			"DisplayName": "Poison Slime",
+			"LargeIcon": "Sprites/GreenSlime_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/GreenSlime_Icon.png",
+			"SnippetDesc": "Poison Slime Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Slime"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Resistance:Poison": 150.0
+			}
+		},
+		"_DefVersion": "1"
+	}
+}

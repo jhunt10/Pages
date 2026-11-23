@@ -1,0 +1,213 @@
+{
+	"BanditAxe_Weapon": {
+		"!ObjectScript": "res://assets/Scripts/Items/Equipment/Tools/BaseWeaponEquipment.gd",
+		"#ObjDetails": {
+			"Description": "An old wood splitting axe repurposed for splitting skulls.\n\nJust goes to show that anything can be used as a weapon if it's already shaped like a weapon.",
+			"DisplayName": "Bandit Axe",
+			"LargeIcon": "Sprites/BanditAxe_Icon.png",
+			"SmallIcon": "Sprites/BanditAxe_Icon.png",
+			"SnippetDesc": "Big ol' mal.",
+			"Tags": [
+				"Weapon",
+				"Axe"
+			],
+			"Taxonomy": [
+				"Item",
+				"Equipment",
+				"Tool",
+				"Weapon"
+			]
+		},
+		"EquipmentData": {
+			"EquipSlot": "Weapon",
+			"Requirments": {
+				"ReqStats": {}
+			},
+			"StatMods": {
+				"AttackBonus": {
+					"ModType": "Add",
+					"StatName": "PhyAttack",
+					"Value": 10.0
+				}
+			}
+		},
+		"ItemData": {
+			"Rarity": "Common",
+			"Value": 150.0
+		},
+		"WeaponData": {
+			"AttackData": {
+				"AttackDetails": {
+					"AccuracyMod": 1.0,
+					"PotencyMod": 1.0
+				},
+				"AttackTags": [
+					"Weapon",
+					"Melee",
+					"Physical"
+				],
+				"DamageDatas": {
+					"WeaponDamage": {
+						"AtkPwrBase": 100.0,
+						"AtkPwrRange": 30.0,
+						"AtkStat": "PhyAttack",
+						"DamageType": "Slash",
+						"DamageVfxKey": "AUTO",
+						"DefenseType": "AUTO"
+					}
+				},
+				"EffectDatas": {
+
+				},
+				"TargetParams": {
+					"LineOfSight": true,
+					"TargetArea": "[[-1,1],[0,1],[1,1],[-1,0],[1,0]]",
+					"TargetType": "Actor"
+				}
+			},
+			"IsRanged": false,
+			"WeaponClass": "Medium",
+			"WeaponSpriteData": {
+				"Offset": [
+					0.0,
+					0.0
+				],
+				"Rotation": 0.0,
+				"WeaponAnimation": "Swing"
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"BigMalma_Weapon": {
+		"!ObjectScript": "res://assets/Scripts/Items/Equipment/Tools/BaseWeaponEquipment.gd",
+		"#ObjDetails": {
+			"Description": "A crude Mal made from bolting a stone slab to a plank.\n\nUsed to belong to a @@#Color:Red:Bandit Captain@@, until they were out bandited by our @@#Color:Blue:Heros@@.",
+			"DisplayName": "Big Mal-Ma",
+			"LargeIcon": "Sprites/BigMalma_Icon.png",
+			"SmallIcon": "Sprites/BigMalma_Icon.png",
+			"SnippetDesc": "Big ol' mal.",
+			"Tags": [
+				"Weapon",
+				"GreatHammer"
+			],
+			"Taxonomy": [
+				"Item",
+				"Equipment",
+				"Tool",
+				"Weapon"
+			]
+		},
+		"EquipmentData": {
+			"EquipSlot": "Weapon",
+			"Requirments": {
+				"ReqStats": {}
+			},
+			"StatMods": {
+				"AttackBonus": {
+					"ModType": "Add",
+					"StatName": "PhyAttack",
+					"Value": 12.0
+				}
+			}
+		},
+		"ItemData": {
+			"Rarity": "Rare",
+			"Value": 250.0
+		},
+		"WeaponData": {
+			"AttackData": {
+				"AttackDetails": {
+					"AccuracyMod": 1.0,
+					"PotencyMod": 1.0
+				},
+				"AttackTags": [
+					"Weapon",
+					"Melee",
+					"Physical"
+				],
+				"DamageDatas": {
+					"WeaponDamage": {
+						"AtkPwrBase": 120.0,
+						"AtkPwrRange": 30.0,
+						"AtkStat": "PhyAttack",
+						"DamageType": "Blunt",
+						"DamageVfxKey": "AUTO",
+						"DefenseType": "AUTO"
+					}
+				},
+				"EffectDatas": {
+
+				},
+				"TargetParams": {
+					"LineOfSight": true,
+					"TargetArea": "[[-1,1],[0,1],[1,1]]",
+					"TargetType": "Actor"
+				}
+			},
+			"IsRanged": false,
+			"WeaponClass": "Heavy",
+			"WeaponSpriteData": {
+				"Offset": [
+					0.0,
+					0.0
+				],
+				"Rotation": 22.0,
+				"WeaponAnimation": "Swing"
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"Buckler_Shield": {
+		"!ObjectScript": "res://assets/Scripts/Items/Equipment/Tools/BaseShieldItem.gd",
+		"#ObjDetails": {
+			"Description": "A small wooden shield trimmed with metal. It's easier to block with, but offers less defense.\n\nGrants @@#StatMod:BlockChanceMod:ValuePercent@@ chance to reduce incoming damage by @@#StatMod:BlockValueMod:ValuePercent@@.",
+			"DisplayName": "Buckler",
+			"LargeIcon": "Sprites/Buckler_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/Buckler_Icon.png",
+			"SnippetDesc": "a buckler.",
+			"Tags": [
+				"Equipment",
+				"OffHand",
+				"Shield"
+			],
+			"Taxonomy": [
+				"Item",
+				"Equipment",
+				"Tool",
+				"Shield"
+			]
+		},
+		"EquipmentData": {
+			"EquipSlot": "OffHand",
+			"Requirments": {
+				"ReqStats": {}
+			},
+			"SpriteData": {
+				"SpriteSheet": "Sprites/Buckler_SpriteSheet.png"
+			},
+			"StatMods": {
+				"BlockChanceMod": {
+					"ModType": "Set",
+					"StatName": "BlockChance",
+					"Value": 40
+				},
+				"BlockValueMod": {
+					"ModType": "Set",
+					"StatName": "BlockMod",
+					"Value": 20
+				},
+				"ArmorBonus": {
+					"ModType": "Add",
+					"StatName": "Armor",
+					"Value": 3
+				}
+			}
+		},
+		"ItemData": {
+			"Rarity": "Common",
+			"Value": 150.0
+		},
+		"_DefVersion": "1"
+	}
+}

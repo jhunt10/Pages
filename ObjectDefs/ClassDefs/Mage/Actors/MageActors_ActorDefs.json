@@ -1,0 +1,64 @@
+{
+	"MageTemplate": {
+		"!ObjectScript": "res://assets/Scripts/Actors/BaseActor.gd",
+		"!ParentKey": "#BaseHumanoid",
+		"#ObjDetails": {
+			"Description": "The hero of our story.",
+			"DisplayName": "Mage",
+			"LargeIcon": "Sprites/MageIcon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/MageIcon.png",
+			"SnippetDesc": "The hero of our story.",
+			"Tags": [
+				"Player"
+			],
+			"Taxonomy": [
+				"Actor"
+			]
+		},
+		"ActorData": {
+			"Faction": "Players",
+			"TitleKey": "MageTitlePage"
+		},
+		"IsPlayer": true,
+		"PortraitRect": [
+			12.0,
+			20.0,
+			24.0,
+			24.0
+		],
+		"SpawnEquipmentArr": [
+			"MageNoteBook_PageBook",
+			"OldBag_ItemBag",
+			"OldWand",
+			"OldMageOrb"
+		],
+		"SpawnItemArr": [
+			"HealthPotionM",
+			"HealthPotionM",
+			""
+		],
+		"SpawnPageArr": [
+			"MagBoostPage",
+			"MoveForward",
+			"TurnLeft",
+			"TurnRight",
+			"BasicWeaponAttack_ActionPage",
+			"FireRangedSpell",
+			"ColdMeleeSpell",
+			"ReloadPage"
+		],
+		"SpriteData": {
+			"SpriteFrameWH": [
+				12.0,
+				4.0
+			],
+			"SpriteOffset": [
+				0.0,
+				-16.0
+			],
+			"SpriteSheet": "Sprites/Mage_SpriteSheet"
+		},
+		"_DefVersion": "1"
+	}
+}

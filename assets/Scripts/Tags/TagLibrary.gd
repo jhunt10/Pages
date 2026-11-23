@@ -73,7 +73,7 @@ static func _rec_search_for_tag_file(path:String, list:Array, limit:int=1000):
 			var full_path = path.path_join(file_name)
 			if dir.current_is_dir():
 				_rec_search_for_tag_file(full_path, list, limit-1)
-			elif file_name.ends_with("TagDefs.def"):
+			elif file_name.ends_with("TagDefs.json"):
 				list.append(full_path)
 			file_name = dir.get_next()
 	else:

@@ -22,24 +22,31 @@ static func DoThing():
 	pass
 
 static func search_files():
-	#var sufixes = ["_PageDefs", "_ItemDefs", "_ActorDefs", "_EffectDefs"]
-	#var files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
-	#var bad_files = []
-	#for file:String in files:
-		#var match_sufix = false
-		#var file_name = file.trim_suffix(".def")
-		#for suf in sufixes:
-			#if file_name.ends_with(suf):
-				#match_sufix = true
-				#break
-		#if not match_sufix:
-			#print(file)
-			#bad_files.append(file)
-	#print("Count: " + str(bad_files.size()))
-	var json_files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json")
-	for file:String in json_files:
-		print(file)
-	print("Count: " + str(json_files.size()))
+	var sufixes = ["_PageDefs", "_ItemDefs", "_ActorDefs", "_EffectDefs"]
+	var files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
+	var good_files = []
+	var bad_files = []
+	for file:String in files:
+		var match_sufix = false
+		var file_name = file.trim_suffix(".def")
+		for suf in sufixes:
+			if file_name.ends_with(suf):
+				match_sufix = true
+				break
+		if not match_sufix:
+			print(file)
+			bad_files.append(file)
+		else:
+			good_files.append(file)
+	print("Good Count: " + str(good_files.size()))
+	print("Bad Count: " + str(bad_files.size()))
+	for file:String in good_files:
+		var dest_file = file.replace(".def", ".json")
+		DirAccess.copy_absolute(file, dest_file)
+	#var json_files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json")
+	#for file:String in json_files:
+		#print(file)
+	#print("Count: " + str(json_files.size()))
 
 ## Get all tags from everything and output tags that aren't in TagsDef 
 static func tags_check():

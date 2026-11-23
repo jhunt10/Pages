@@ -1,0 +1,174 @@
+{
+	"Bandit_Actor": {
+		"!ObjectScript": "res://assets/Scripts/Actors/BaseActor.gd",
+		"!ParentKey": "#BaseHumanoid",
+		"#ObjDetails": {
+			"Description": "A bandit wearing armor.",
+			"DisplayName": "Armored Bandit",
+			"LargeIcon": "Sprites/BanditArmored_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/BanditArmored_Icon.png",
+			"SnippetDesc": "A bandit.",
+			"Tags": [
+			],
+			"Taxonomy": [
+				"Actor"
+			]
+		},
+		"ActorData": {
+			"FirstDropItemKey":"Buckler_Shield",
+			"DropItemsSet": {
+				"": 10.0,
+				"BanditAxe_Weapon": 10.0,
+				"Buckler_Shield": 10,
+				"Bandit_PageBook": 10.0,
+				"HealthPotionM": 5.0,
+				"HealthPotionS": 10.0,
+				"Money:50": 10.0
+			},
+			"TitleKey": "BanditBase_TitlePage",
+			"ExpValue": 60.0,
+			"Faction": "Bandits",
+			"MoneyValue": 15.0
+		},
+		"SpawnEquipmentArr": [
+			"Bandit_PageBook",
+			"OldBag_ItemBag",
+			"BanditAxe_Weapon",
+			"Buckler_Shield"
+		],
+		"SpawnItemArr": [
+			"HealthPotionM",
+			"HealthPotionM"
+		],
+		"SpawnPageArr": [
+			"MoveForward",
+			"TurnLeft",
+			"TurnRight",
+			"BasicWeaponAttack_ActionPage",
+			"UsePotionSelf",
+			"ReloadPage"
+		],
+		"SpriteData": {
+			"SpriteSheet": "Sprites/Bandit_SpriteSheet"
+		},
+		"PortraitRect": [
+			12.0,
+			22.0,
+			24.0,
+			24.0
+		],
+		"_DefVersion": "1"
+	},
+	"BanditArcher_Actor": {
+		"!ObjectScript": "res://assets/Scripts/Actors/BaseActor.gd",
+		"!ParentKey": "#BaseHumanoid",
+		"#ObjDetails": {
+			"Description": "A bandit wearing short shorts.",
+			"DisplayName": "Archer Bandit",
+			"LargeIcon": "Sprites/BanditArcher_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/BanditArcher_Icon.png",
+			"SnippetDesc": "A bandit.",
+			"Tags": [
+			],
+			"Taxonomy": [
+				"Actor"
+			]
+		},
+		"ActorData": {
+			"FirstDropItemKey": "Bandit_PageBook",
+			"DropItemsSet": {
+				"": 5.0,
+				"Bandit_PageBook": 5.0,
+				"BaseBow_Weapon": 5.0,
+				"HealthPotionM": 5.0,
+				"HealthPotionS": 10.0,
+				"Money:10": 10.0
+			},
+			"TitleKey": "BanditArcher_TitlePage",
+			"ExpValue": 60.0,
+			"Faction": "Bandits",
+			"MoneyValue": 15.0
+		},
+		"SpawnEquipmentArr": [
+			"Bandit_PageBook",
+			"OldBag_ItemBag",
+			"BaseBow_Weapon"
+		],
+		"SpawnItemArr": [
+			"HealthPotionM",
+			"HealthPotionM"
+		],
+		"SpawnPageArr": [
+			"MoveForward",
+			"TurnLeft",
+			"TurnRight",
+			"BasicWeaponAttack_ActionPage",
+			"UsePotionSelf",
+			"ReloadPage"
+		],
+		"SpriteData": {
+			"SpriteSheet": "Sprites/BanditArcher_SpriteSheet"
+		},
+		"PortraitRect": [
+			12.0,
+			22.0,
+			24.0,
+			24.0
+		],
+		"_DefVersion": "1"
+	},
+	"BanditCaptain_Actor": {
+		"!ObjectScript": "res://assets/Scripts/Actors/BaseActor.gd",
+		"!ParentKey": "#BaseHumanoid",
+		"#ObjDetails": {
+			"Description": "A bandit wearing authority.",
+			"DisplayName": "Bandit Captain",
+			"LargeIcon": "Sprites/BanditCaptain_Icon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/BanditCaptain_Icon.png",
+			"SnippetDesc": "A captian of bandits.",
+			"Tags": [
+			],
+			"Taxonomy": [
+				"Actor"
+			]
+		},
+		"ActorData": {
+			"FirstDropItemKey": "BigMalma_Weapon",
+			"DropItemsSet": {
+				"Bandit_PageBook": 5.0,
+				"BigMalma_Weapon": 5.0,
+				"Money:200": 5.0,
+				"Money:300": 5.0
+			},
+			"TitleKey": "BanditCaptain_TitlePage",
+			"ExpValue": 60.0,
+			"Faction": "Bandits",
+			"MoneyValue": 15.0
+		},
+		"SpawnEquipmentArr": [
+			"Bandit_PageBook",
+			"OldBag_ItemBag",
+			"BigMalma_Weapon"
+		],
+		"SpawnItemArr": [
+			"HealthPotionM",
+			"HealthPotionM",
+			"Phy_Ammo"
+		],
+		"SpawnPageArr": [
+			"MoveForward",
+			"TurnLeft",
+			"TurnRight",
+			"BasicWeaponAttack_ActionPage",
+			"UsePotionSelf",
+			"ReloadPage"
+		],
+		"SpriteData": {
+			"SpriteSheet": "Sprites/BanditCaptain_SpriteSheet"
+		},
+		"_DefVersion": "1"
+	}
+}

@@ -1,0 +1,282 @@
+{
+	"#BaseTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"#ObjDetails": {
+			"Description": "Base Title Page",
+			"DisplayName": "Base Title",
+			"LargeIcon": "Sprites/SoldierIcon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/SoldierIcon.png",
+			"SnippetDesc": "Base Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 0,
+				"Attack": 0,
+				"HealthMax": 100,
+				"Armor": 0,
+				"Ward": 30,
+				"Speed": 50,
+				"Mass": 50,
+				"Accuracy": 95,
+				"ThreatMod": 1.0,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 1,
+				"Resistance:Light": 150
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"#BaseLivingTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "Base Player Title Page",
+			"DisplayName": "Base Player Title",
+			"SnippetDesc": "Base Player Title"
+		},
+		"PageData": {
+			"Stats": {
+				"Resistance:Light": 150
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"MageTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseLivingTitlePage",
+		"#ObjDetails": {
+			"Description": "An Intelligent caster educated by The Collage. Mages focus Magic Spell Pages but lack Defense.",
+			"DisplayName": "Mage",
+			"LargeIcon": "Sprites/MageIcon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/MageIcon.png",
+			"SnippetDesc": "Mage",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Mage"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "Mage",
+			"SpriteData":{
+				"SpriteSheet": "Sprites/MageTitle_SpriteSheet.png"
+			},
+			"_MergedStatMods":{
+				"PhyAttackBonus": {
+					"DisplayName": "Mage",
+					"ModType": "Add",
+					"StatName": "MagAttack",
+					"Value": 5
+				}
+			},
+			"Stats": {
+				"HealthMax": 100,
+				"Armor": 0,
+				"Ward": 10,
+				"Speed": 50,
+				"Mass": 50
+			},
+			"TitleColor": "FF0000"
+		},
+		"_DefVersion": "1"
+	},
+	"PriestTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseLivingTitlePage",
+		"#ObjDetails": {
+			"Description": "A Wise believer edified by The Church. Priest focus Support and Ward Defense.",
+			"DisplayName": "Priest",
+			"LargeIcon": "Sprites/PriestIcon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/PriestIcon.png",
+			"SnippetDesc": "Priest",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Priest"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "Priest",
+			"SpriteData":{
+				"SpriteSheet": "Sprites/PriestTitle_SpriteSheet.png"
+			},
+			"_MergedStatMods":{
+				"PhyAttackBonus": {
+					"DisplayName": "Priest",
+					"ModType": "Add",
+					"StatName": "Ward",
+					"Value": 10
+				}
+			},
+			"Stats": {
+				"HealthMax": 150,
+				"Armor": 10,
+				"Ward": 20,
+				"Speed": 60,
+				"Mass": 80,
+				"LmtEftCount:Blessing": 1
+			},
+			"TitleColor": "FFFF00"
+		},
+		"_DefVersion": "1"
+	},
+	"RogueTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseLivingTitlePage",
+		"#ObjDetails": {
+			"Description": "An Agile agent employed by The Guild. Rogues focus on Physical Attack and Evasion Defense.",
+			"DisplayName": "Rogue",
+			"LargeIcon": "Sprites/RogueIcon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/RogueIcon.png",
+			"SnippetDesc": "Rogue",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Rogue"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "Rogue",
+			"SpriteData":{
+				"SpriteSheet": "Sprites/RogueTitle_SpriteSheet.png"
+			},
+			"_MergedStatMods":{
+				"PhyAttackBonus": {
+					"DisplayName": "Rogue",
+					"ModType": "Add",
+					"StatName": "PPR",
+					"Value": 1
+				}
+			},
+			"Stats": {
+				"HealthMax": 130,
+				"Armor": 10,
+				"Ward": 5,
+				"Speed": 80,
+				"Mass": 60
+			},
+			"TitleColor": "00FF00"
+		},
+		"_DefVersion": "1"
+	},
+	"SoldierTitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseLivingTitlePage",
+		"#ObjDetails": {
+			"Description": "A Strong fighter trained by The Military. Soldiers focus on Armor and basic Weapon Attacks.",
+			"DisplayName": "Soldier",
+			"LargeIcon": "Sprites/SoldierIcon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/SoldierIcon.png",
+			"SnippetDesc": "Soldier",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Soldier"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "Soldier",
+			"Stats": {
+				"HealthMax": 180,
+				"Armor": 20,
+				"Ward": 10,
+				"Speed": 40,
+				"Mass": 100
+			},
+			"TitleColor": "0000FF"
+		},
+		"_DefVersion": "1"
+	}
+}

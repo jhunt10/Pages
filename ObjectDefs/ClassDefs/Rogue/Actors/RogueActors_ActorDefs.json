@@ -1,0 +1,65 @@
+{
+	"RogueTemplate": {
+		"!ObjectScript": "res://assets/Scripts/Actors/BaseActor.gd",
+		"!ParentKey": "#BaseHumanoid",
+		"#ObjDetails": {
+			"Description": "The hero of our story.",
+			"DisplayName": "Rogue",
+			"LargeIcon": "Sprites/RogueIcon.png",
+			"ObjectType": "Actor",
+			"SmallIcon": "Sprites/RogueIcon.png",
+			"SnippetDesc": "The hero of our story.",
+			"Tags": [
+				"Player"
+			],
+			"Taxonomy": [
+				"Actor"
+			]
+		},
+		"ActorData": {
+			"Faction": "Players",
+			"TitleKey": "RogueTitlePage"
+		},
+		"IsPlayer": true,
+		"PortraitRect": [
+			12.0,
+			20.0,
+			24.0,
+			24.0
+		],
+		"SpawnEquipmentArr": [
+			"LittleBlack_PageBook",
+			"OldBag_ItemBag",
+			"OldDagger",
+			"OldDagger"
+		],
+		"SpawnItemArr": [
+			"HealthPotionM",
+			"Phy_Ammo",
+			"Phy_Ammo"
+		],
+		"SpawnPageArr": [
+			"Evasive_PageItem",
+			"LowAggro_PageItem",
+			"MoveForward",
+			"TurnLeft",
+			"TurnRight",
+			"BasicWeaponAttack_ActionPage",
+			"ThrowKnife_PageItem",
+			"UsePotionSelf",
+			"ReloadPage"
+		],
+		"SpriteData": {
+			"SpriteFrameWH": [
+				12.0,
+				4.0
+			],
+			"SpriteOffset": [
+				0.0,
+				-16.0
+			],
+			"SpriteSheet": "Sprites/Rogue_SpriteSheet"
+		},
+		"_DefVersion": "1"
+	}
+}

@@ -3,7 +3,7 @@ class_name BaseLoadObjectLibrary
 const LOGGING = true
 const OBJECTS_DEFS_DIR = "res://ObjectDefs/"
 const OBJECTS_DATA_DIR = "res://saves/"
-const DEF_FILE_EXTENTION = ".def"
+const DEF_FILE_EXTENTION = ".json"
 func get_object_name()->String:
 	return 'Object'
 func get_object_key_name()->String:

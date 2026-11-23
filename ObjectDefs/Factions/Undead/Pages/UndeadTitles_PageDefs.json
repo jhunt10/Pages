@@ -1,0 +1,173 @@
+{
+	"SkeletonMage_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "Due to @@#Color:Red:Mages'@@ innate lack of muscle tissue, it's inevitable they will become a @@#Color:Red:Skeleton@@ if turned @@#Tag:Undead@@. Less inevitable, however, is if they can hold onto their @@#Tag:PageBook:Page Book@@ and retain the self-awareness to use it.\n\nTheir bare bones body has the same resistances and vulnerabilities any other @@#Color:Red:Skeleton@@, but their @@#Color:Red:Dark Robes@@ provide @@#Stat:Ward@@ and a sense of modisty.\n\n@@#Color:Red:Skeleton Mages@@ are known to be aggressive front-line @@#Tag:Melee@@ fighters with high @@#Tag:Physical@@ defense and just kidding, they cast @@#Tag:Spell:Hint:Spells@@ from a safe distance.",
+			"DisplayName": "Skeleton Mage",
+			"LargeIcon": "Sprites/SkeletonMageTitle_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/SkeletonMageTitle_Icon.png",
+			"SnippetDesc": "Skeleton Mage Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Undead",
+				"Caster"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"Attack": 18,
+				"HealthMax": 35,
+				"Armor": 0,
+				"Ward": 40,
+				"Speed": 50,
+				"Mass": 30,
+				"Accuracy": 90,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 3,
+				"Resistance:Light": -50,
+				"Resistance:Blunt": -50.0,
+				"Resistance:Crash": -50.0,
+				"Resistance:Pierce": 50.0,
+				"Resistance:Slash": 50.0,
+				"Resistance:Dark": 150.0
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"Skeleton_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "A spooky scary @@#Color:Red:Skeleton@@ risen from the dead. This form of reanimation accounts for a lack of muscle tissue by directly manipulating bones. The resulting @@#Tag:Undead@@ is physically weaker, but has the dexterity required to use @@#Tag:Ranged:Hint:Ranged Weapons@@.\n\nThier exposed bone is resistant to @@#Color:DmgColor:Slash@@ and @@#Color:DmgColor:Pierce@@, but is quite vulnerable to @@#Color:DmgColor:Blunt@@ and @@#Color:DmgColor:Crash@@. With low @@#Stat:MaxHP@@, they like to play it safe and fireing arrows from behind a wall of @@#Color:Red:Zombies@@.\n\nWhile some may view them as nightmarish monsters, I like to believe there's a @@#Color:Red:Skeleton@@ inside us all.",
+			"DisplayName": "Skeleton",
+			"LargeIcon": "Sprites/SkeletonTitle_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/SkeletonTitle_Icon.png",
+			"SnippetDesc": "Skeleton Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Undead"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"Attack": 15,
+				"HealthMax": 30,
+				"Armor": 0,
+				"Ward": 30,
+				"Speed": 70,
+				"Mass": 30,
+				"Accuracy": 90,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 3,
+				"Resistance:Light": -50,
+				"Resistance:Blunt": -50.0,
+				"Resistance:Crash": -50.0,
+				"Resistance:Pierce": 50.0,
+				"Resistance:Slash": 50.0,
+				"Resistance:Dark": 150.0
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"Zombie_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "@@#Color:Red:Zombies@@ are a common form of @@#Tag:Undead@@ created through the reanimation of a @@#Color:Red:Corpse@@. They are peaceful beings almost never resorting to violence, except towards @@#Tag:Living@@ creatures whom they relentlessly attack on sight.\n\nBasic @@#Color:Red:Zombies@@ are @@#Tag:Unarmed@@ and mostly rely on weak punches. But, when they're feeling feisty they can steal @@#Stat:Health@@ with a @@#Color:Red:Bite Attack@@. Paired with their high @@#Stat:HealthMax@@, this can make them effective meat shields.\n\n@@#Color:Red:Zombies@@ have an innate love of helicopters, gleefully chasing after any they see fly by. Sadly, no one ever lets them ride in one.",
+			"DisplayName": "Zombie",
+			"LargeIcon": "Sprites/ZombieTitle_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/ZombieTitle_Icon.png",
+			"SnippetDesc": "Zombie Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+				"Undead"
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"PhyAttack": 10,
+				"HealthMax": 40,
+				"Armor": 0,
+				"Ward": 0,
+				"Speed": 30,
+				"Mass": 90,
+				"Accuracy": 90,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 0,
+				"Resistance:Light": -50,
+				"Resistance:Dark": 150.0
+			}
+		},
+		"_DefVersion": "1"
+	}
+}
