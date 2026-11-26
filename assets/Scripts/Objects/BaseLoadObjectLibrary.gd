@@ -1,6 +1,6 @@
 class_name BaseLoadObjectLibrary
 
-const LOGGING = true
+const LOGGING = false
 const OBJECTS_DEFS_DIR = "res://ObjectDefs/"
 const OBJECTS_DATA_DIR = "res://saves/"
 const DEF_FILE_EXTENTION = ".json"

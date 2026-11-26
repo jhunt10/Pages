@@ -22,7 +22,7 @@ func start_state():
 	if not been_started:
 		been_started = true
 		CombatRootControl.Instance.ui_control.que_input.resync_ammo_pages()
-		for player:BaseActor in CombatRootControl.Instance.list_player_actors(true):
+		for player:BaseActor in CombatRootControl.list_player_actors(true):
 			player.Que.action_que_changed.connect(_sync_que_previews)
 	if first_actor_index < 0:
 		var living_actors = CombatRootControl.list_player_actors()

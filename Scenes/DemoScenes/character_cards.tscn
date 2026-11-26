@@ -1,0 +1,1228 @@
+[gd_scene format=3 uid="uid://3uiopt8olg3a"]
+
+[ext_resource type="Theme" uid="uid://ealowginwmmi" path="res://assets/Themes/universal_page_theme.tres" id="1_rw87s"]
+[ext_resource type="PackedScene" uid="uid://uo60871y6t54" path="res://Scenes/Combat/MapObjects/Actors/ComplexActorNode/complex_actor_node.tscn" id="2_ss1l3"]
+[ext_resource type="Script" uid="uid://dxs0tx3je0iqy" path="res://Scenes/DemoScenes/character_cards.gd" id="2_yqipw"]
+[ext_resource type="Texture2D" uid="uid://7x0clyrtcupf" path="res://assets/Sprites/UI/BackPatches/FancyBackPatch_64_18.png" id="3_yqipw"]
+[ext_resource type="Texture2D" uid="uid://b10pvly4exem2" path="res://assets/Sprites/UI/SymbolIcons/_S_Symbole.png" id="4_q4d43"]
+[ext_resource type="Theme" uid="uid://by8t8e4s2str7" path="res://Scenes/VFXs/SpeachBubble/speach_bubble_theme.tres" id="5_c302s"]
+[ext_resource type="Texture2D" uid="uid://dq2cad8orar4p" path="res://assets/Sprites/UI/SymbolIcons/ArmorSymbol.png" id="6_ovfxf"]
+[ext_resource type="Texture2D" uid="uid://vwiqj7k1flkn" path="res://assets/Sprites/UI/SymbolIcons/_A_Symbole.png" id="7_pbug4"]
+[ext_resource type="Texture2D" uid="uid://diy8q5lpvpw1u" path="res://assets/Sprites/UI/SymbolIcons/PhyDamageSymbol.png" id="8_n3lbq"]
+[ext_resource type="Texture2D" uid="uid://doywp1shkpnmd" path="res://assets/Sprites/UI/SymbolIcons/_I_Symbole.png" id="9_i5ta1"]
+[ext_resource type="Texture2D" uid="uid://b201kpuib7q5k" path="res://assets/Sprites/UI/SymbolIcons/MagDamageSymbol.png" id="10_o3vwo"]
+[ext_resource type="Texture2D" uid="uid://ci3qbej0djsng" path="res://assets/Sprites/UI/SymbolIcons/_W_Symbole.png" id="11_y0eka"]
+[ext_resource type="Texture2D" uid="uid://d17k5iaed0gdg" path="res://assets/Sprites/UI/SymbolIcons/WardSymbol.png" id="13_yqipw"]
+[ext_resource type="Texture2D" uid="uid://dter0pgnswchk" path="res://Scenes/Menus/CampMenu/_B_Icon.png" id="14_q4d43"]
+
+[node name="Control" type="Control" unique_id=767863568 node_paths=PackedStringArray("soldier_node", "rogue_node", "mage_node", "priest_node", "hero_node")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_rw87s")
+script = ExtResource("2_yqipw")
+soldier_node = NodePath("GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/Control/Control/SoldierActorNode")
+rogue_node = NodePath("GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control/Control/RogueActorNode")
+mage_node = NodePath("GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control/Control/MageActorNode")
+priest_node = NodePath("GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control/Control/PriestActorNode")
+hero_node = NodePath("GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control/Control/HeroActorNode")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=765529322]
+layout_mode = 0
+offset_right = 1142.0
+offset_bottom = 722.0
+columns = 3
+
+[node name="SoldierPanelContainer" type="PanelContainer" parent="GridContainer" unique_id=1931372983]
+visible = false
+custom_minimum_size = Vector2(378, 0)
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="GridContainer/SoldierPanelContainer" unique_id=219934663]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer" unique_id=172295847]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Soldier"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/SoldierPanelContainer/BoxContainer/Label" unique_id=1460541882]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.49803922, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer" unique_id=919390596]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer" unique_id=1142459017]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1075782972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.44884002, 0.3871, 1)
+
+[node name="Control" type="Control" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=482767898]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -33.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="SoldierActorNode" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/Control/Control" unique_id=1084358338 instance=ExtResource("2_ss1l3")]
+scale = Vector2(4, 4)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1634143455]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yqipw")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer" unique_id=1473699541]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=335811930]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=406585494]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1838848697]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=1632230615]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 18.0
+offset_bottom = 81.0
+texture = ExtResource("4_q4d43")
+stretch_mode = 2
+
+[node name="DescriptionTextLabel" type="RichTextLabel" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=907841173]
+self_modulate = Color(0.498039, 0, 0, 1)
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 17
+text = "   trong warrior who serves as both the Tank and emotional backbone of the Party."
+fit_content = true
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1485025431]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=1462261366]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainStatTitile" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=135591280]
+visible = false
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "Main Stat:  "
+vertical_alignment = 1
+
+[node name="SpecialtyTitle" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=408665218]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Specialty:  "
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=101962055]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=98813574]
+layout_mode = 2
+texture = ExtResource("6_ovfxf")
+stretch_mode = 3
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1168705331]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = "Physical Defense"
+vertical_alignment = 1
+
+[node name="ValuesContainer" type="VBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=584003741]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=683417803]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Able to carry others"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer" unique_id=1115977753]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=606035016]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LikesTitleLabel" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1490561675]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Likes:"
+
+[node name="Like1" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=844214471]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Heavy Armor"
+
+[node name="Like2" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=857921679]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Simple Tactics"
+
+[node name="Like3" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=2139679620]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Fine Whiskey"
+
+[node name="ListContainer2" type="VBoxContainer" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=1672989810]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DislikesTitleLabel" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=202279762]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Dislikes:"
+
+[node name="Like1" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=254373230]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Dealing with Magic"
+
+[node name="Like2" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1686444570]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Being hit from behind"
+
+[node name="Like3" type="Label" parent="GridContainer/SoldierPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1920784383]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Long walks on beach"
+
+[node name="RoguePanelContainer" type="PanelContainer" parent="GridContainer" unique_id=878859788]
+visible = false
+custom_minimum_size = Vector2(378, 0)
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="GridContainer/RoguePanelContainer" unique_id=1598091287]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer" unique_id=623546015]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Rogue"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/RoguePanelContainer/BoxContainer/Label" unique_id=481158707]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.49803922, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer" unique_id=202276123]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer" unique_id=415027981]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1998327882]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.44884002, 0.3871, 1)
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1861026245]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1464766963]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -33.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="RogueActorNode" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control/Control" unique_id=41156105 instance=ExtResource("2_ss1l3")]
+scale = Vector2(4, 4)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=2070361533]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yqipw")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer" unique_id=1806333146]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1078299758]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1707905322]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2138445446]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=1177764684]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 18.0
+offset_bottom = 81.0
+texture = ExtResource("7_pbug4")
+stretch_mode = 2
+
+[node name="DescriptionTextLabel" type="RichTextLabel" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=187402604]
+self_modulate = Color(0.498039, 0, 0, 1)
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 17
+text = "   gile fighter skilled in both melee and range combat, but less so in respecting boundries. "
+fit_content = true
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=771028185]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=2117252950]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainStatTitile" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=39959893]
+visible = false
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "Main Stat:  "
+vertical_alignment = 1
+
+[node name="SpecialtyTitle" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1738796630]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Specialty:  "
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1405601151]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=676282835]
+layout_mode = 2
+texture = ExtResource("8_n3lbq")
+stretch_mode = 3
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1085939586]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = "Physical Attack"
+vertical_alignment = 1
+
+[node name="ValuesContainer" type="VBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=1299181318]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1547738076]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 14
+text = "Increase Actions per 
+Round when carried"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer" unique_id=1388920298]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer" unique_id=7795102]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LikesTitleLabel" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=765909405]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Likes:"
+
+[node name="Like1" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=342562101]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Critical Hits"
+
+[node name="Like2" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1095116273]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Dodging Stuff"
+
+[node name="Like3" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=38740624]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Money & Love"
+
+[node name="ListContainer2" type="VBoxContainer" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer" unique_id=2139300703]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DislikesTitleLabel" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=504407163]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Dislikes:"
+
+[node name="Like1" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=2115988501]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Heavy Armor"
+
+[node name="Like2" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1882787505]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Getting cornered"
+
+[node name="Like3" type="Label" parent="GridContainer/RoguePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1226209420]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -The Priest"
+
+[node name="MagePanelContainer" type="PanelContainer" parent="GridContainer" unique_id=2120674657]
+custom_minimum_size = Vector2(378, 0)
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="GridContainer/MagePanelContainer" unique_id=212952097]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer" unique_id=1867991949]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Mage"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/MagePanelContainer/BoxContainer/Label" unique_id=1119809548]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.49803922, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer" unique_id=1214427341]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer" unique_id=70610325]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1386671308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.44884002, 0.3871, 1)
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1191239318]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1391689859]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -33.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MageActorNode" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control/Control" unique_id=1987629806 instance=ExtResource("2_ss1l3")]
+scale = Vector2(4, 4)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1994963941]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yqipw")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer" unique_id=396488728]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1129363931]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=908618719]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1720416197]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=684458206]
+layout_mode = 0
+offset_top = -4.0
+offset_right = 18.0
+offset_bottom = 81.0
+texture = ExtResource("9_i5ta1")
+stretch_mode = 2
+
+[node name="DescriptionTextLabel" type="RichTextLabel" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=124712778]
+self_modulate = Color(0.498039, 0, 0, 1)
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 17
+text = "   ntelligent spellcaster well versed in Magic. An unstoppable force, until enemies get close."
+fit_content = true
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1305067570]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=1937559035]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="SpecialtyTitle" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1721082307]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Specialty:  "
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1528423342]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=312416887]
+layout_mode = 2
+texture = ExtResource("10_o3vwo")
+stretch_mode = 3
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=981081175]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = "Magical Attack"
+vertical_alignment = 1
+
+[node name="ValuesContainer" type="VBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=2109332558]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1591742523]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Grants acess to 
+Spell Pages while carried"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer" unique_id=2057028541]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer" unique_id=1332496244]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LikesTitleLabel" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=53317708]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Likes:"
+
+[node name="Like1" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=226638621]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Leaning Spells"
+
+[node name="Like2" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1149380167]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Being Flashy"
+
+[node name="Like3" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1624248363]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +More Spells"
+
+[node name="ListContainer2" type="VBoxContainer" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer" unique_id=1874407254]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DislikesTitleLabel" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=626728115]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Dislikes:"
+
+[node name="Like1" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=314791753]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Melee Combat"
+
+[node name="Like2" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=38048510]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Ammo Limitations"
+
+[node name="Like3" type="Label" parent="GridContainer/MagePanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1050135910]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Morning Poeple"
+
+[node name="PriestPanelContainer" type="PanelContainer" parent="GridContainer" unique_id=1614727869]
+custom_minimum_size = Vector2(378, 0)
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="GridContainer/PriestPanelContainer" unique_id=1236782381]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer" unique_id=535346877]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Priest"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/PriestPanelContainer/BoxContainer/Label" unique_id=1517532840]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.49803922, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer" unique_id=1715939460]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer" unique_id=1666063547]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1375031859]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.44884002, 0.3871, 1)
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1022625251]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=474051727]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -33.0
+offset_bottom = -19.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PriestActorNode" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control/Control" unique_id=504034781 instance=ExtResource("2_ss1l3")]
+scale = Vector2(4, 4)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=675269698]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yqipw")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer" unique_id=1179920574]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=889720206]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=646459563]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=456936107]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=265137297]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 17.0
+offset_bottom = 81.0
+texture = ExtResource("11_y0eka")
+stretch_mode = 2
+
+[node name="DescriptionTextLabel" type="RichTextLabel" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1992028765]
+self_modulate = Color(0.498039, 0, 0, 1)
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 17
+text = "   ise healer with high defenses working to protect and support any person in need."
+fit_content = true
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=561814143]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=1873899695]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainStatTitile" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1569170657]
+visible = false
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "Main Stat:  "
+vertical_alignment = 1
+
+[node name="SpecialtyTitle" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=208169815]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Specialty:  "
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=102034383]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1927573882]
+layout_mode = 2
+texture = ExtResource("13_yqipw")
+stretch_mode = 3
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=335257346]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = "Magical Defense"
+vertical_alignment = 1
+
+[node name="ValuesContainer" type="VBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=1748692864]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=740517105]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_spacing = -3
+text = "Also able to 
+carry others"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer" unique_id=111402535]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=1741770201]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LikesTitleLabel" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1750645147]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Likes:"
+
+[node name="Like1" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1169164253]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Granting Blessings"
+
+[node name="Like2" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1904743899]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Healing Wounds"
+
+[node name="Like3" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=2018553234]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Open Mindedness"
+
+[node name="ListContainer2" type="VBoxContainer" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=651864344]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DislikesTitleLabel" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1311936050]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Dislikes:"
+
+[node name="Like1" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1477650265]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Violence"
+
+[node name="Like2" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=572525286]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Undead"
+
+[node name="Like3" type="Label" parent="GridContainer/PriestPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1361999264]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -The Rogue"
+
+[node name="HeroPanelContainer" type="PanelContainer" parent="GridContainer" unique_id=1116217699]
+custom_minimum_size = Vector2(378, 0)
+layout_mode = 2
+
+[node name="BoxContainer" type="BoxContainer" parent="GridContainer/HeroPanelContainer" unique_id=419407376]
+layout_mode = 2
+vertical = true
+
+[node name="Label" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer" unique_id=1721120311]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "The Hero"
+horizontal_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/HeroPanelContainer/BoxContainer/Label" unique_id=1778670146]
+custom_minimum_size = Vector2(0, 2)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.49803922, 0, 0, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer" unique_id=1591259964]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer" unique_id=270606340]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 2
+
+[node name="ColorRect2" type="ColorRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=920775701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.49, 0.44884002, 0.3871, 1)
+
+[node name="ColorRect" type="ColorRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=2107450828]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1808498395]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -28.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HeroActorNode" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control/Control" unique_id=1916781005 instance=ExtResource("2_ss1l3")]
+scale = Vector2(4, 4)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/Control" unique_id=1534659211]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_yqipw")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer" unique_id=24998553]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1786860937]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1124778782]
+layout_mode = 2
+alignment = 1
+
+[node name="Control" type="Control" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=85479700]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer/Control" unique_id=2125488169]
+modulate = Color(0.49803922, 0, 0, 1)
+layout_mode = 0
+offset_top = -3.0
+offset_right = 18.0
+offset_bottom = 82.0
+texture = ExtResource("14_q4d43")
+stretch_mode = 2
+
+[node name="DescriptionTextLabel" type="RichTextLabel" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1043609893]
+self_modulate = Color(0.498039, 0, 0, 1)
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 17
+text = "   rought together as one, these guys might actually pull it off."
+fit_content = true
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1110227828]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=15318569]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="MainStatTitile" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=1795571698]
+visible = false
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "Main Stat:  "
+vertical_alignment = 1
+
+[node name="SpecialtyTitle" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=227533792]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Specialty:  "
+
+[node name="SpecialtyContainer" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=599412701]
+layout_mode = 2
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="PhyDef" type="TextureRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1395659754]
+layout_mode = 2
+texture = ExtResource("6_ovfxf")
+stretch_mode = 3
+
+[node name="PhyAtk" type="TextureRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1989637935]
+layout_mode = 2
+texture = ExtResource("8_n3lbq")
+stretch_mode = 3
+
+[node name="MagDef" type="TextureRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=110352529]
+layout_mode = 2
+texture = ExtResource("13_yqipw")
+stretch_mode = 3
+
+[node name="MagAtk" type="TextureRect" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=742514442]
+layout_mode = 2
+texture = ExtResource("10_o3vwo")
+stretch_mode = 3
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer" unique_id=1116827779]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = " Everything"
+vertical_alignment = 1
+
+[node name="SpecialtyContainer2" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer" unique_id=130123503]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="SpecialtyLabel" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer/VBoxContainer/SpecialtyContainer2" unique_id=16981681]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+text = "Magical Attack"
+vertical_alignment = 1
+
+[node name="ValuesContainer" type="VBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer/SpecialtyContainer" unique_id=2097425221]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Label" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1009377287]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Able to save the world"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer" unique_id=1403091943]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ListContainer" type="VBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=1219826709]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="LikesTitleLabel" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=920994007]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Likes:"
+
+[node name="Like1" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=881747250]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Doing Quest"
+
+[node name="Like2" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=2081803856]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Finding Loot"
+
+[node name="Like3" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=782235581]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  +Pages"
+
+[node name="ListContainer2" type="VBoxContainer" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer" unique_id=871751815]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="DislikesTitleLabel" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=2053656774]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 1
+theme = ExtResource("5_c302s")
+theme_override_font_sizes/font_size = 18
+text = "Dislikes:"
+
+[node name="Like1" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1509716375]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Bad Guys"
+
+[node name="Like2" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=858033622]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Evil Doers"
+
+[node name="Like3" type="Label" parent="GridContainer/HeroPanelContainer/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1007524659]
+self_modulate = Color(0.498039, 0, 0, 1)
+layout_mode = 2
+theme = ExtResource("5_c302s")
+text = "  -Losing"

@@ -21,7 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://bn3rws8kuwp30" path="res://Scenes/Menus/StartCharacterSelectMenu/ButtonPressed.png" id="19_foae7"]
 [ext_resource type="Texture2D" uid="uid://gemu0x8hrvub" path="res://Scenes/Menus/StartCharacterSelectMenu/ButtonHover.png" id="20_d0shl"]
 
-[node name="StartCharacterSelectMenu" type="Control" node_paths=PackedStringArray("soldier_card", "rogue_card", "mage_card", "priest_card", "selected_card_parent", "hint_box", "confirm_box", "confirm_box_label", "yes_button", "no_button", "back_button")]
+[node name="StartCharacterSelectMenu" type="Control" unique_id=1499147140 node_paths=PackedStringArray("soldier_card", "rogue_card", "mage_card", "priest_card", "selected_card_parent", "hint_box", "confirm_box", "confirm_box_label", "yes_button", "no_button", "back_button")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,7 +44,7 @@ yes_button = NodePath("SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/Ye
 no_button = NodePath("SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/NoButton")
 back_button = NodePath("BackButton")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=178961258]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,7 +53,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.501961)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=207313573]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -63,16 +63,16 @@ grow_vertical = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=1441236479]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="SoldierContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="SoldierContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer" unique_id=364117541]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 
-[node name="SoldierCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer/SoldierContainer" node_paths=PackedStringArray("button")]
+[node name="SoldierCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer/SoldierContainer" unique_id=818003272 node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -87,7 +87,7 @@ axis_stretch_vertical = 1
 script = ExtResource("3_4800i")
 button = NodePath("Button")
 
-[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard"]
+[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard" unique_id=2115386985]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -100,36 +100,36 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer" unique_id=1452152158]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer" unique_id=489542589]
 layout_mode = 2
 texture = ExtResource("2_xnpug")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer" unique_id=1776499669]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1609296715]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 theme_override_font_sizes/font_size = 32
 text = "Soldier"
 
-[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1427519991]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=2055019654]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1343922527]
 visible = false
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
@@ -137,28 +137,28 @@ theme = ExtResource("5_um7y6")
 text = "Main Stat:  "
 vertical_alignment = 1
 
-[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=938388781]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("5_um7y6")
 text = "Specialty:  "
 
-[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=81026538]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer"]
+[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer" unique_id=123369365]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=367025450]
 layout_mode = 2
 texture = ExtResource("5_74fn6")
 stretch_mode = 3
 
-[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=2082902667]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -166,33 +166,33 @@ theme = ExtResource("5_um7y6")
 text = "Physical Defense"
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=597122290]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=224953580]
 custom_minimum_size = Vector2(2, 2)
 layout_mode = 2
 color = Color(0.498039, 0, 0, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1636074284]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=83524393]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1157582605]
 layout_mode = 2
 texture = ExtResource("4_e0vny")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1807052641]
 self_modulate = Color(0.498039, 0, 0, 1)
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -202,71 +202,71 @@ theme = ExtResource("5_um7y6")
 text = "trong warrior who stands tall on the battle field. Able to take many hits and pay some back."
 fit_content = true
 
-[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer"]
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer" unique_id=781545303]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer" unique_id=1993542593]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1922904976]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Likes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1584313943]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Heavy Armor"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1057253646]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Simple Tactics"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=390314832]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Fine Whiskey"
 
-[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer" unique_id=198434114]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1716722315]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Dislikes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1990422995]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Dealing with Magic"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1989535164]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Being hit from behind"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1881309415]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Long walks on beach"
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard"]
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer/SoldierContainer/SoldierCard" unique_id=897745732]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -275,11 +275,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MageContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer"]
+[node name="MageContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer" unique_id=1281213239]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 
-[node name="MageCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer/MageContainer" node_paths=PackedStringArray("button")]
+[node name="MageCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer/MageContainer" unique_id=1446591514 node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -294,7 +294,7 @@ axis_stretch_vertical = 1
 script = ExtResource("3_4800i")
 button = NodePath("Button")
 
-[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard"]
+[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard" unique_id=1616322175]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -307,36 +307,36 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer" unique_id=462096782]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer" unique_id=224398184]
 layout_mode = 2
 texture = ExtResource("2_6akbr")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer" unique_id=1385585758]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1653527758]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 theme_override_font_sizes/font_size = 32
 text = "Mage"
 
-[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=765049198]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=198741452]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1201121592]
 visible = false
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
@@ -344,28 +344,28 @@ theme = ExtResource("5_um7y6")
 text = "Main Stat:  "
 vertical_alignment = 1
 
-[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1619116502]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("5_um7y6")
 text = "Specialty:  "
 
-[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1048920206]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer"]
+[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer" unique_id=1821655027]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=1846879714]
 layout_mode = 2
 texture = ExtResource("8_lit4u")
 stretch_mode = 3
 
-[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=838477218]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -373,33 +373,33 @@ theme = ExtResource("5_um7y6")
 text = "Magic Damage"
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1266434999]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1566355668]
 custom_minimum_size = Vector2(2, 2)
 layout_mode = 2
 color = Color(0.498039, 0, 0, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=836459981]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=945868219]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1194828365]
 layout_mode = 2
 texture = ExtResource("7_ouxie")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1284932689]
 self_modulate = Color(0.498039, 0, 0, 1)
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -409,71 +409,71 @@ theme = ExtResource("5_um7y6")
 text = "ntelligent spellcaster best on the back lines. An unstoppable force, until someone get's close."
 fit_content = true
 
-[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer"]
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer" unique_id=475429600]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer" unique_id=1691342114]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=837842163]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Likes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1818347149]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Varriaty of Spells"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1287910036]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Dealing AoE Damage"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1568599919]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Fantasy Novels"
 
-[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer" unique_id=674961567]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1262290016]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Dislikes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1903197438]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Melee Fighting"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1057284219]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Small Mana Supply"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=533453945]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Cliffhangers"
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard"]
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer/MageContainer/MageCard" unique_id=2065412447]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -482,16 +482,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=881069359]
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="RogueContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="RogueContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer2" unique_id=1121406265]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 
-[node name="RogueCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer2/RogueContainer" node_paths=PackedStringArray("button")]
+[node name="RogueCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer2/RogueContainer" unique_id=1708511176 node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -506,7 +506,7 @@ axis_stretch_vertical = 1
 script = ExtResource("3_4800i")
 button = NodePath("Button")
 
-[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard"]
+[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard" unique_id=88730393]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -519,43 +519,43 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer" unique_id=1169539409]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer" unique_id=1123196601]
 layout_mode = 2
 texture = ExtResource("9_tw37i")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer" unique_id=1709196562]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 4
 
-[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=93076068]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 theme_override_font_sizes/font_size = 32
 text = "Rogue"
 
-[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=907844197]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1214183221]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "Specialty:  "
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1058437897]
 layout_mode = 2
 texture = ExtResource("11_5hvqg")
 stretch_mode = 3
 
-[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1858985972]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -563,21 +563,21 @@ theme = ExtResource("5_um7y6")
 text = "Physical Damge"
 vertical_alignment = 1
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1841915320]
 custom_minimum_size = Vector2(2, 2)
 layout_mode = 2
 color = Color(0.498039, 0, 0, 1)
 
-[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1842612017]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1573776688]
 layout_mode = 2
 texture = ExtResource("10_47xwd")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=236017398]
 self_modulate = Color(0.498039, 0, 0, 1)
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -587,71 +587,71 @@ theme = ExtResource("5_um7y6")
 text = "gile fighter skilled in melee and range. Weaker attacks, but good placement makes them deadly."
 fit_content = true
 
-[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer"]
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer" unique_id=1985060011]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer" unique_id=1816401431]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=14922527]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Likes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1275100420]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Deadly Critical Hits"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1465155335]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Evading Attacks"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=2097718403]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Money & Romance"
 
-[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer" unique_id=655480807]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1521973276]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Dislikes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1395511113]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Wearing Heavy Armor"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1154919560]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Getting Cornered"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=87585699]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Poeple who talk loud"
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard"]
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2/RogueContainer/RogueCard" unique_id=1430362163]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -660,11 +660,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PriestContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer2"]
+[node name="PriestContainer" type="CenterContainer" parent="HBoxContainer/VBoxContainer2" unique_id=181600202]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 
-[node name="PriestCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer2/PriestContainer" node_paths=PackedStringArray("button")]
+[node name="PriestCard" type="NinePatchRect" parent="HBoxContainer/VBoxContainer2/PriestContainer" unique_id=700263539 node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -679,7 +679,7 @@ axis_stretch_vertical = 1
 script = ExtResource("3_4800i")
 button = NodePath("Button")
 
-[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard"]
+[node name="BoxContainer" type="BoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard" unique_id=1970001374]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -692,36 +692,36 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer" unique_id=681517585]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer" unique_id=195118761]
 layout_mode = 2
 texture = ExtResource("12_cgp25")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer" unique_id=495036444]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=2012845002]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 theme_override_font_sizes/font_size = 32
 text = "Priest"
 
-[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="NamesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1927423588]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1691874563]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="MainStatTitile" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=2048838478]
 visible = false
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
@@ -729,23 +729,23 @@ theme = ExtResource("5_um7y6")
 text = "Main Stat:  "
 vertical_alignment = 1
 
-[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="SpecialtyTitle" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1944407328]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("5_um7y6")
 text = "Specialty:  "
 
-[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="ValuesContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=1112917128]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer" unique_id=983682368]
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="NameLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/StatContainer"]
+[node name="NameLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/StatContainer" unique_id=677702368]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -753,17 +753,17 @@ theme = ExtResource("5_um7y6")
 text = "isdom"
 vertical_alignment = 2
 
-[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer"]
+[node name="SpecialtyContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer" unique_id=1120527140]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=871285785]
 layout_mode = 2
 texture = ExtResource("14_d7i4i")
 stretch_mode = 3
 
-[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="SpecialtyLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=1168154959]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -771,33 +771,33 @@ theme = ExtResource("5_um7y6")
 text = "Magic Defense"
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=2074097807]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=940608270]
 custom_minimum_size = Vector2(2, 2)
 layout_mode = 2
 color = Color(0.498039, 0, 0, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect3" type="ColorRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1826828916]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=918785913]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=582706546]
 layout_mode = 2
 texture = ExtResource("13_1swfu")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=993639416]
 self_modulate = Color(0.498039, 0, 0, 1)
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -808,71 +808,71 @@ text = "ise healer deep in the fray to provide support. Relies on others for dam
 "
 fit_content = true
 
-[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer"]
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer" unique_id=654351120]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer" unique_id=1561823416]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="LikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1931116017]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Likes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=869442983]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Healing and Support"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=745118057]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Removing Ailments"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=820590263]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Keeping an Open Mind"
 
-[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer2" type="VBoxContainer" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer" unique_id=1457445094]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="DislikesTitleLabel" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=683515271]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Dislikes:"
 
-[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like1" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1894249860]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Fighting Alone"
 
-[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like2" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1317236516]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Harming Others"
 
-[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like3" type="Label" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=791326834]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Bugs with lots of legs"
 
-[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard"]
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer2/PriestContainer/PriestCard" unique_id=11373180]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -881,7 +881,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="SelectedControl" type="Control" parent="."]
+[node name="SelectedControl" type="Control" parent="." unique_id=1155343325]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -890,7 +891,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SoldierCard" type="NinePatchRect" parent="SelectedControl" node_paths=PackedStringArray("button")]
+[node name="SoldierCard" type="NinePatchRect" parent="SelectedControl" unique_id=1192923611 node_paths=PackedStringArray("button")]
 visible = false
 custom_minimum_size = Vector2(460, 280)
 layout_mode = 0
@@ -910,7 +911,7 @@ axis_stretch_vertical = 1
 script = ExtResource("3_4800i")
 button = NodePath("Button")
 
-[node name="BoxContainer" type="BoxContainer" parent="SelectedControl/SoldierCard"]
+[node name="BoxContainer" type="BoxContainer" parent="SelectedControl/SoldierCard" unique_id=1897437603]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -923,36 +924,36 @@ grow_horizontal = 2
 grow_vertical = 2
 vertical = true
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer" unique_id=564116147]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TextureRect" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer" unique_id=2065433033]
 layout_mode = 2
 texture = ExtResource("2_xnpug")
 stretch_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer" unique_id=427406563]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 0
 
-[node name="TitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1807254795]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 theme_override_font_sizes/font_size = 32
 text = "Soldier"
 
-[node name="NamesContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="NamesContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1297122705]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=2006763878]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="MainStatTitile" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="MainStatTitile" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1498924749]
 visible = false
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
@@ -960,28 +961,28 @@ theme = ExtResource("5_um7y6")
 text = "Main Stat:  "
 vertical_alignment = 1
 
-[node name="SpecialtyTitle" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer"]
+[node name="SpecialtyTitle" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/VBoxContainer" unique_id=1437888576]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("5_um7y6")
 text = "Specialty:  "
 
-[node name="ValuesContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer"]
+[node name="ValuesContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer" unique_id=690251608]
 layout_mode = 2
 theme_override_constants/separation = 2
 
-[node name="SpecialtyContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer"]
+[node name="SpecialtyContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer" unique_id=917862185]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="TextureRect2" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="TextureRect2" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=617682574]
 layout_mode = 2
 texture = ExtResource("5_74fn6")
 stretch_mode = 3
 
-[node name="SpecialtyLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer"]
+[node name="SpecialtyLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/NamesContainer/ValuesContainer/SpecialtyContainer" unique_id=1399236824]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
@@ -989,33 +990,33 @@ theme = ExtResource("5_um7y6")
 text = "Physical Defense"
 vertical_alignment = 1
 
-[node name="ColorRect" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=221046027]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="ColorRect2" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect2" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=803855407]
 custom_minimum_size = Vector2(2, 2)
 layout_mode = 2
 color = Color(0.498039, 0, 0, 1)
 
-[node name="ColorRect3" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="ColorRect3" type="ColorRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=1937502179]
 custom_minimum_size = Vector2(2, 4)
 layout_mode = 2
 size_flags_vertical = 3
 color = Color(0.498039, 0, 0, 0)
 
-[node name="StatContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer"]
+[node name="StatContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer" unique_id=397918751]
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureRect2" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="TextureRect2" type="TextureRect" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=1785973022]
 layout_mode = 2
 texture = ExtResource("4_e0vny")
 stretch_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SelectedControl/SoldierCard/BoxContainer/HBoxContainer/VBoxContainer/StatContainer" unique_id=2013312479]
 self_modulate = Color(0.498039, 0, 0, 1)
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -1025,71 +1026,71 @@ theme = ExtResource("5_um7y6")
 text = "trong warrior who stands tall on the battle field. Able to take many hits and pay some back."
 fit_content = true
 
-[node name="LikesDislikesContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer"]
+[node name="LikesDislikesContainer" type="HBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer" unique_id=1378862589]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ListContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer" unique_id=791046457]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="LikesTitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="LikesTitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1315889145]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Likes:"
 
-[node name="Like1" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like1" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1310861846]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Heavy Armor"
 
-[node name="Like2" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like2" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1814366273]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Simple Tactics"
 
-[node name="Like3" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer"]
+[node name="Like3" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer" unique_id=1941781356]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  +Fine Whiskey"
 
-[node name="ListContainer2" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer"]
+[node name="ListContainer2" type="VBoxContainer" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer" unique_id=1405606921]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 1
 
-[node name="DislikesTitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="DislikesTitleLabel" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1366049089]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("5_um7y6")
 text = "Dislikes:"
 
-[node name="Like1" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like1" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=209544747]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Dealing with Magic"
 
-[node name="Like2" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like2" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=954157748]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Being hit from behind"
 
-[node name="Like3" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2"]
+[node name="Like3" type="Label" parent="SelectedControl/SoldierCard/BoxContainer/LikesDislikesContainer/ListContainer2" unique_id=1735245050]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("5_um7y6")
 text = "  -Long walks on beach"
 
-[node name="Button" type="Button" parent="SelectedControl/SoldierCard"]
+[node name="Button" type="Button" parent="SelectedControl/SoldierCard" unique_id=313607247]
 self_modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -1098,12 +1099,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control" type="Control" parent="SelectedControl"]
+[node name="Control" type="Control" parent="SelectedControl" unique_id=300603873]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="HintBox" type="NinePatchRect" parent="SelectedControl"]
+[node name="HintBox" type="NinePatchRect" parent="SelectedControl" unique_id=12549852]
 z_index = 1
 custom_minimum_size = Vector2(300, 120)
 layout_mode = 1
@@ -1121,7 +1122,7 @@ patch_margin_top = 12
 patch_margin_right = 12
 patch_margin_bottom = 12
 
-[node name="RichTextLabel" type="RichTextLabel" parent="SelectedControl/HintBox"]
+[node name="RichTextLabel" type="RichTextLabel" parent="SelectedControl/HintBox" unique_id=1222152349]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -1135,7 +1136,8 @@ grow_vertical = 2
 text = "This choice will only determine what equipment and Pages are availible at the start of the story. 
 All class abilities are defined by Pages and can be freely changed  once new Pages are aquired."
 
-[node name="ConfirmBox" type="NinePatchRect" parent="SelectedControl"]
+[node name="ConfirmBox" type="NinePatchRect" parent="SelectedControl" unique_id=1191619979]
+visible = false
 z_index = 1
 custom_minimum_size = Vector2(300, 128)
 layout_mode = 1
@@ -1156,7 +1158,7 @@ patch_margin_top = 12
 patch_margin_right = 12
 patch_margin_bottom = 12
 
-[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/ConfirmBox"]
+[node name="VBoxContainer" type="VBoxContainer" parent="SelectedControl/ConfirmBox" unique_id=1927409754]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -1165,25 +1167,25 @@ offset_top = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer"]
+[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer" unique_id=1461973942]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Start as the Soldier?"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="SelectedControl/ConfirmBox/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="SelectedControl/ConfirmBox/VBoxContainer" unique_id=35347951]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="NoButton" type="TextureButton" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer"]
+[node name="NoButton" type="TextureButton" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer" unique_id=1879338307]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("18_3n0th")
 texture_pressed = ExtResource("19_foae7")
 texture_hover = ExtResource("20_d0shl")
 
-[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/NoButton"]
+[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/NoButton" unique_id=1536740880]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1195,14 +1197,14 @@ text = "No"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="YesButton" type="TextureButton" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer"]
+[node name="YesButton" type="TextureButton" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer" unique_id=543903301]
 layout_mode = 2
 size_flags_horizontal = 4
 texture_normal = ExtResource("18_3n0th")
 texture_pressed = ExtResource("19_foae7")
 texture_hover = ExtResource("20_d0shl")
 
-[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/YesButton"]
+[node name="Label" type="Label" parent="SelectedControl/ConfirmBox/VBoxContainer/HBoxContainer/YesButton" unique_id=601215101]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1214,7 +1216,7 @@ text = "Yes"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BackButton" type="Button" parent="."]
+[node name="BackButton" type="Button" parent="." unique_id=907237663]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0

@@ -94,26 +94,27 @@ static func merge_actors(actor_a, actor_b, preview_deployment:bool=false):
 			var temp = deployed_actor
 			deployed_actor = carrier_actor
 			carrier_actor = temp
+	if CombatRootControl.is_valid():
+		CombatRootControl.Instance.GameState.remove_actor_from_map(deployed_actor)
+		if not preview_deployment:
+			var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
+			if deployed_node:
+				deployed_node.cancel_move_animation()
+			CombatRootControl.Instance.QueController.remove_action_que(deployed_actor.Que)
 	
-	CombatRootControl.Instance.GameState.remove_actor_from_map(deployed_actor)
-	if not preview_deployment:
 		var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
 		if deployed_node:
-			deployed_node.cancel_move_animation()
-		CombatRootControl.Instance.QueController.remove_action_que(deployed_actor.Que)
-	
-	var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
-	if deployed_node:
-		deployed_node.hide()
+			deployed_node.hide()
 	
 	carrier_actor.add_carried_actor(deployed_actor)
 	
-	if not preview_deployment:
-		deployed_actor.effects._trigger_effects(BaseEffect.EffectTriggers.OnMerged, CombatRootControl.Instance.GameState)
+	if CombatRootControl.is_valid():
+		if not preview_deployment:
+			deployed_actor.effects._trigger_effects(BaseEffect.EffectTriggers.OnMerged, CombatRootControl.Instance.GameState)
 	
-	CombatRootControl.Instance.ui_control.build_player_stats_panels()
-	if deployed_actor == CombatRootControl.Instance.get_current_player_actor():
-		CombatRootControl.Instance.set_current_player_actor(carrier_actor, true)
+		CombatRootControl.Instance.ui_control.build_player_stats_panels()
+		if deployed_actor == CombatRootControl.Instance.get_current_player_actor():
+			CombatRootControl.Instance.set_current_player_actor(carrier_actor, true)
 
 static func transfer_actor(actor, new_carrier):
 	var deploying_actor = actor
@@ -149,7 +150,7 @@ static func recall_actor(actor_a, actor_b):
 	var vfx = VfxHelper.create_vfx_on_actor(carrier_actor, "RecallActorVfx", {}, deployed_actor)
 	vfx.finished.connect(on_recall_finish.bind(deployed_actor, carrier_actor))
 
-static func on_recall_finish(deployed_actor, carrier_actor):
+static func on_recall_finish(_deployed_actor, _carrier_actor):
 	CombatRootControl.Instance.QueController.clear_and_check_ques()
 	#var deployed_node = get_actor_node(deployed_actor)
 	#deployed_node.damage_animation_player.play()

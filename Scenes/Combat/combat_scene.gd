@@ -1,6 +1,8 @@
 class_name CombatRootControl
 extends Control
 
+const LOGGING = true
+
 signal loading_actor_progressed(count:int, index:int)
 @warning_ignore("unused_signal")
 signal actor_spawned(actor:BaseActor, map_pos:MapPos)
@@ -464,7 +466,8 @@ func add_actor(actor:BaseActor, pos:MapPos, is_player:bool=false, play_spawn_ani
 	# TODO: Need Better to support multi player
 	if is_player:
 		actor.TeamKey = "Players"
-	print("Adding Actor %s with TeamKey: %s" % [actor.Id, actor.TeamKey])
+	if LOGGING:
+		print("Adding Actor %s with TeamKey: %s" % [actor.Id, actor.TeamKey])
 	
 	actor.spawn_position = pos
 	
@@ -505,7 +508,8 @@ func add_carried_actor(actor:BaseActor, carrier:CarrierActor):
 	var is_player = true
 	if is_player:
 		actor.TeamKey = "Players"
-	print("Adding Actor %s with TeamKey: %s" % [actor.Id, actor.TeamKey])
+	if LOGGING:
+		print("Adding Carried Actor %s with TeamKey: %s" % [actor.Id, actor.TeamKey])
 	
 	actor.spawn_position = GameState.get_actor_pos(carrier)
 	

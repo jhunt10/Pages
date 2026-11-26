@@ -20,12 +20,12 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	if self.visible and not pinned:
-		var screen_size = get_viewport_rect().size
-		var popup_size = back_patch.get_global_rect().size
+		#var screen_size = get_viewport_rect().size
+		#var popup_size = back_patch.get_global_rect().size
 		var mouse_pos = self.get_global_mouse_position()
 		if !mouse_start_pos:
 			mouse_start_pos = mouse_pos
-		var self_pos = mouse_pos
+		#var self_pos = mouse_pos
 		set_screen_safe_position(mouse_pos - Vector2(0, 8))
 		### X is haved because we are centered on bottom edge
 		## Bound Right

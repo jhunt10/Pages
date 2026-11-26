@@ -401,8 +401,6 @@ func _calc_cache_stats(should_emit_signal:bool=true, override_attribute_levels=n
 	
 	# Carrier Check
 	if _actor is CarrierActor:
-		var stat_merge_mapping = {}
-		var my_name = _actor.get_display_name()
 		for stat_key in StatHelper.MergableStats:
 			var replace_value = _cached_stats.get(stat_key, 0)
 			var replace_with_actor:BaseActor = null

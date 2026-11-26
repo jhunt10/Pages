@@ -70,7 +70,8 @@ func _process(_delta: float) -> void:
 			_combat_node = null
 			_waiting_for_combat = false
 			_done_loading_combat = false
-			_conbat_load_thread.wait_to_finish()
+			if _conbat_load_thread:
+				_conbat_load_thread.wait_to_finish()
 			_conbat_load_thread = null
 			finish_loading()
 	else:
@@ -95,7 +96,7 @@ func handle_loaded_scene():
 		async_load_combat()
 		#_conbat_load_thread = Thread.new()
 		#_conbat_load_thread.start(async_load_combat)
-		return
+		#return
 		
 	if new_node is CampMenu:
 		if _sub_scene_data.has("DialogScript"):

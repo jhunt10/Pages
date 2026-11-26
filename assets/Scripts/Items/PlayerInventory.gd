@@ -1,6 +1,6 @@
 class_name PlayerInventory
 
-const LOGGING = true
+const LOGGING = false
 
 signal inventory_changed
 

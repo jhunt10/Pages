@@ -482,7 +482,7 @@ func _pad_ques(supress_signal=false):
 	#_cached_actor_ppr.clear()
 	for index in range(_que_order.size()):
 		var que_id = _que_order[index]
-		var que:ActionQueHolder = _action_ques[que_id]
+		#var que:ActionQueHolder = _action_ques[que_id]
 		var que_size = _cached_que_ppr[que_id] #que.get_max_que_size()
 		#_cached_actor_ppr[que.actor.Id] = que.get_max_que_size()
 		if que_size >= new_max_que_size:
