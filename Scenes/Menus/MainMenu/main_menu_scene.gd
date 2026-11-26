@@ -34,7 +34,7 @@ func _ready() -> void:
 	
 	var newest_save = SaveLoadHandler.get_newest_save_id()
 	if newest_save == '':
-		continue_button.disabled = true
+		continue_button.hide()
 	else:
 		continue_button.pressed.connect(_on_contenue.bind(newest_save))
 		

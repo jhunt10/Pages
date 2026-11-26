@@ -1,7 +1,7 @@
 class_name CombatRootControl
 extends Control
 
-const LOGGING = true
+const LOGGING = false
 
 signal loading_actor_progressed(count:int, index:int)
 @warning_ignore("unused_signal")

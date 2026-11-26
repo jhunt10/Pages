@@ -28,8 +28,8 @@ func load_scene(scene_path:String, sub_scene_data:Dictionary = {})->void:
 	_load_screen = _load_screen_script.instantiate()
 	var last_scene_was_combat = MainRootNode.Instance.current_scene is CombatRootControl
 	
-	if scene_path.ends_with("combat_scene.tscn"):
-		_load_screen.load_scale = 50
+	#if scene_path.ends_with("combat_scene.tscn"):
+		#_load_screen.load_scale = 50
 		
 	if last_scene_was_combat:
 		MainRootNode.Instance.current_scene.camera.canvas_layer.add_child(_load_screen)
@@ -60,6 +60,9 @@ func start_load():
 func _process(_delta: float) -> void:
 	# Waiting for combat node to load actors
 	if _waiting_for_combat:
+		
+		_combat_node.load_init_state(_sub_scene_data)
+		_done_loading_combat = true
 		if _done_loading_combat:
 			_load_screen.get_parent().remove_child(_load_screen)
 			_combat_node.ui_control.add_child(_load_screen)
@@ -93,10 +96,11 @@ func handle_loaded_scene():
 	if new_node is CombatRootControl:
 		_waiting_for_combat = true
 		_combat_node = new_node
-		async_load_combat()
+		_load_screen.show_spawn_message()
+		#async_load_combat()
 		#_conbat_load_thread = Thread.new()
 		#_conbat_load_thread.start(async_load_combat)
-		#return
+		return
 		
 	if new_node is CampMenu:
 		if _sub_scene_data.has("DialogScript"):

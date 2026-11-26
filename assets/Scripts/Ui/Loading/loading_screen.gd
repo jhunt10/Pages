@@ -8,7 +8,8 @@ func __fake_func():
 	loading_screen_has_full_coverage.emit()
 
 @onready var animation_player:AnimationPlayer = $AnimationPlayer
-@onready var progress_bar:ProgressBar = $ColorRect/ProgressBar
+@onready var progress_bar:ProgressBar = $ColorRect/VBoxContainer/ProgressBar
+@onready var spawn_message_container:VBoxContainer = $ColorRect/VBoxContainer/SpawnMessage
 
 var load_scale = 100
 
@@ -26,5 +27,10 @@ func _start_outro_animation():
 func _combat_actor_loaded(count, index):
 	var val = (float(index) / float(count * 2)) * 100
 	progress_bar.call_deferred("set_value_no_signal", val + load_scale)
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	print("Actor Loaded: %s / %s = %s" % [index, count, val])
+
+func show_spawn_message():
+	#progress_bar.hide()
+	#spawn_message_container.show()
+	pass

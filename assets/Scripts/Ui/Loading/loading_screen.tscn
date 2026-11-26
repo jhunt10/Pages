@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://d77da8klvfvl"]
+[gd_scene format=3 uid="uid://d77da8klvfvl"]
 
-[ext_resource type="Script" path="res://assets/Scripts/Ui/Loading/loading_screen.gd" id="1_y2uwi"]
+[ext_resource type="Script" uid="uid://cejojbb6351ef" path="res://assets/Scripts/Ui/Loading/loading_screen.gd" id="1_y2uwi"]
+[ext_resource type="FontFile" uid="uid://0kbg00s43xf0" path="res://assets/Fonts/8bit.ttf" id="2_5mdxq"]
+[ext_resource type="FontFile" uid="uid://cq1gkq6upl513" path="res://assets/Fonts/8bit-2.ttf" id="3_lb15e"]
 
 [sub_resource type="Animation" id="Animation_rctnv"]
 length = 0.001
@@ -66,12 +68,12 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_u5ldi"]
 _data = {
-"RESET": SubResource("Animation_rctnv"),
-"intro_animation": SubResource("Animation_1uh32"),
-"outro_animation": SubResource("Animation_illfh")
+&"RESET": SubResource("Animation_rctnv"),
+&"intro_animation": SubResource("Animation_1uh32"),
+&"outro_animation": SubResource("Animation_illfh")
 }
 
-[node name="LoadingScreen" type="Control"]
+[node name="LoadingScreen" type="Control" unique_id=243821907]
 z_index = 50
 layout_mode = 3
 anchors_preset = 15
@@ -81,34 +83,50 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_y2uwi")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1178073450]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 648.0
-offset_bottom = 648.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="ProgressBar" type="ProgressBar" parent="ColorRect"]
-custom_minimum_size = Vector2(300, 0)
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=225396530]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -13.5
-offset_right = 150.0
-offset_bottom = 13.5
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-"": SubResource("AnimationLibrary_u5ldi")
-}
-autoplay = "intro_animation"
+[node name="ProgressBar" type="ProgressBar" parent="ColorRect/VBoxContainer" unique_id=653113190]
+visible = false
+custom_minimum_size = Vector2(500, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_5mdxq")
+theme_override_font_sizes/font_size = 48
+
+[node name="SpawnMessage" type="VBoxContainer" parent="ColorRect/VBoxContainer" unique_id=755872310]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ColorRect/VBoxContainer/SpawnMessage" unique_id=1110577976]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_5mdxq")
+theme_override_font_sizes/font_size = 48
+text = "Loading"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer/SpawnMessage" unique_id=12572848]
+visible = false
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_lb15e")
+theme_override_font_sizes/font_size = 24
+text = "(this part takes a second)"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1449617571]
+libraries/ = SubResource("AnimationLibrary_u5ldi")
+autoplay = &"intro_animation"
