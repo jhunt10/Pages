@@ -30,6 +30,11 @@ func show_game_result():
 
 func _on_camp_button():
 	CombatRootControl.Instance.cleanup_combat()
+	# Hack for demo
+	var map_data = CombatRootControl.Instance.combat_map_data
+	var map_key = map_data.get("MapKey", "")
+	if map_key == "Sewer":
+		StoryState.set_story_flag("GameDone", true)
 	if CombatRootControl.is_story_map:
 		self.hide()
 		game_unlock_screen.show_game_result()

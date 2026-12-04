@@ -19,7 +19,7 @@ var root_node:MainRootNode = MainRootNode.Instance
 
 func _ready() -> void:
 	#self.size = get_viewport_rect().size
-	start_button.pressed.connect(start_combat)
+	start_button.pressed.connect(start_story)
 	load_button.pressed.connect(_open_load_menu)
 	page_button.pressed.connect(_open_page_edit)
 	effects_button.pressed.connect(_open_effect_edit)
@@ -51,7 +51,7 @@ func show_sub_menu(menu_name):
 		more_container.hide()
 	pass
 
-func start_combat():
+func start_story():
 	StoryState.start_new_story()
 
 func _open_pages_menu():

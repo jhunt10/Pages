@@ -120,7 +120,7 @@ static func create_temp_actor_node(actor)->BaseActorNode:
 	return new_node
 
 func load_init_state(sub_scene_data:Dictionary):
-	printerr("Loading init state")
+	#printerr("Loading init state")
 	
 	var map_key = sub_scene_data.get("MapKey")
 	if !map_key:

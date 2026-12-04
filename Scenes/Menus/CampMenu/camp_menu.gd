@@ -27,6 +27,8 @@ static var Instance:CampMenu
 @export var rec_pages_button:CampOptionButton
 @export var rec_actors_button:CampOptionButton
 
+@export var thanks_message:ThanksMessage
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Instance = self
@@ -34,7 +36,7 @@ func _ready() -> void:
 	quest_button.pressed.connect(_on_quest_button)
 	shop_button.pressed.connect(_on_shop_button)
 	explort_button.pressed.connect(_on_explore_button)
-	records_button.pressed.connect(_sub_menu_open.bind("Records"))
+	#records_button.pressed.connect(_sub_menu_open.bind("Records"))
 	system_button.pressed.connect(_sub_menu_open.bind("System"))
 	sys_back_button.pressed.connect(_sub_menu_open.bind("Main"))
 	sys_save_button.pressed.connect(_on_save_button)
@@ -42,10 +44,11 @@ func _ready() -> void:
 	sys_debug_button.pressed.connect(_on_debug_button)
 	sys_quit_button.pressed.connect(_on_quit)
 	
-	rec_back_button.pressed.connect(_sub_menu_open.bind("Main"))
-	rec_cards_button.pressed.connect(_on_records)
-	rec_pages_button.pressed.connect(_on_pages)
-	rec_actors_button.pressed.connect(_on_actors)
+	#rec_back_button.pressed.connect(_sub_menu_open.bind("Main"))
+	#rec_cards_button.pressed.connect(_on_records)
+	#rec_pages_button.pressed.connect(_on_pages)
+	#rec_actors_button.pressed.connect(_on_actors)
+	records_button.pressed.connect(_on_actors)
 	
 	if StoryState.get_story_flag("CampShopDisabled"):
 		shop_button.disabled = true
@@ -93,6 +96,13 @@ func check_for_new_stuff():
 		shop_button.text = "+ Shop"
 	else:
 		shop_button.text = "Shop"
+	
+	var game_done = StoryState.get_story_flag("GameDone", false)
+	if game_done:
+		var showed_thanks = StoryState.get_story_flag("ShowedThanks", false)
+		if not showed_thanks:
+			thanks_message.show()
+			StoryState.set_story_flag("ShowedThanks", true)
 
 func load_dialog(dialog_script:String):
 	dialog_control.load_dialog_script(dialog_script)
@@ -128,7 +138,7 @@ func _on_explore_button():
 	MainRootNode.Instance.open_map_selection_menu()
 
 func _on_prepare_button():
-	var menu = MainRootNode.Instance.open_character_sheet()
+	var menu = MainRootNode.Instance.open_character_sheet(null, self)
 	menu.closed.connect(on_char_menu_closed)
 	#if character_menu and CharacterMenuControl.Instance != null:
 		#character_menu.show_menu()

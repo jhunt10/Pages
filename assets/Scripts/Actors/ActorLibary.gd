@@ -51,10 +51,10 @@ static func has_actor(actor_id:String)->bool:
 	if !Instance: Instance = ActorLibrary.new()
 	return Instance._loaded_objects.keys().has(actor_id)
 
-static func get_actor(actor_id:String)->BaseActor:
+static func get_actor(actor_id:String, error_if_null:bool=true)->BaseActor:
 	if !Instance: Instance = ActorLibrary.new()
 	var actor = Instance.get_object(actor_id)
-	if !actor:
+	if !actor and error_if_null:
 		printerr("ActorLibrary.get_actor: No actor found with id '%s'." % [actor_id])
 	return actor
 

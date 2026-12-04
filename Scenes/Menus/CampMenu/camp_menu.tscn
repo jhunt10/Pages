@@ -16,8 +16,19 @@
 [ext_resource type="Script" uid="uid://b4elt5djt05pg" path="res://Scenes/Menus/money_display.gd" id="14_fdnmj"]
 [ext_resource type="Texture2D" uid="uid://cb8k5gxes3iaj" path="res://assets/Sprites/UI/SymbolIcons/MoneySymbol_White.png" id="15_axj4f"]
 [ext_resource type="PackedScene" uid="uid://bje0k82nenje6" path="res://Scenes/Dialog/dialog_control.tscn" id="16_q50fv"]
+[ext_resource type="Script" uid="uid://c3nkuipgttj7w" path="res://Scenes/Menus/CampMenu/thanks_message_container.gd" id="17_iy5fj"]
+[ext_resource type="Theme" uid="uid://bnlswrbqh03wx" path="res://assets/Themes/ComputerPanels/computer_theme.tres" id="17_v6wry"]
+[ext_resource type="Texture2D" uid="uid://bcg2fbretmi10" path="res://assets/Themes/ComputerPanels/ExitButton.png" id="18_iy5fj"]
+[ext_resource type="Texture2D" uid="uid://12me8t62hvjl" path="res://assets/Themes/ComputerPanels/ExitButtonPressed.png" id="19_fi1ig"]
+[ext_resource type="Texture2D" uid="uid://31ys4mlnj8a8" path="res://assets/Themes/ComputerPanels/InfoButton.png" id="20_hicmu"]
+[ext_resource type="Texture2D" uid="uid://o1ybx66q24xn" path="res://assets/Themes/ComputerPanels/InfoButtonPressed.png" id="21_1vu1r"]
 
-[node name="CampMenu" type="Control" unique_id=675855986 node_paths=PackedStringArray("dialog_control", "camp_options_container", "system_options_container", "records_options_container", "pretty_picture_texure_rect", "quest_button", "shop_button", "character_button", "explort_button", "records_button", "system_button", "sys_back_button", "sys_save_button", "sys_load_button", "sys_debug_button", "sys_quit_button", "rec_back_button", "rec_cards_button", "rec_pages_button", "rec_actors_button")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fi1ig"]
+
+[sub_resource type="Theme" id="Theme_hicmu"]
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_fi1ig")
+
+[node name="CampMenu" type="Control" unique_id=675855986 node_paths=PackedStringArray("dialog_control", "camp_options_container", "system_options_container", "records_options_container", "pretty_picture_texure_rect", "quest_button", "shop_button", "character_button", "explort_button", "records_button", "system_button", "sys_back_button", "sys_save_button", "sys_load_button", "sys_debug_button", "sys_quit_button", "rec_back_button", "rec_cards_button", "rec_pages_button", "rec_actors_button", "thanks_message")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,6 +56,7 @@ rec_back_button = NodePath("CampOptionsContainer/RecordsOptionsContainer/Sys_Bac
 rec_cards_button = NodePath("CampOptionsContainer/RecordsOptionsContainer/Rec_FlashCardsOptionButton")
 rec_pages_button = NodePath("CampOptionsContainer/RecordsOptionsContainer/Rec_PagesOptionButton")
 rec_actors_button = NodePath("CampOptionsContainer/RecordsOptionsContainer/Rec_ActorsOptionButton")
+thanks_message = NodePath("ThanksMessageContainer")
 
 [node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=1571964232]
 layout_mode = 1
@@ -374,7 +386,7 @@ offset_right = 210.0
 offset_bottom = 63.0
 theme = ExtResource("3_ufdhk")
 theme_override_font_sizes/font_size = 48
-text = "Records"
+text = "Archive"
 
 [node name="ColorRect" type="ColorRect" parent="CampOptionsContainer/MainOptionsContainer/RecordsOptionButton/TitleLabel" unique_id=1066526961]
 custom_minimum_size = Vector2(0, 3)
@@ -1144,3 +1156,146 @@ text = "100"
 visible = false
 layout_mode = 1
 scene_root = NodePath("..")
+
+[node name="ThanksMessageContainer" type="CenterContainer" parent="." unique_id=792019807 node_paths=PackedStringArray("exit_button", "done_button")]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_iy5fj")
+exit_button = NodePath("PanelContainer/VBoxContainer/Control/CloseButton")
+done_button = NodePath("PanelContainer/VBoxContainer/ButtonsContainer/OkButton")
+
+[node name="PanelContainer" type="PanelContainer" parent="ThanksMessageContainer" unique_id=1084273047]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+theme = ExtResource("17_v6wry")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ThanksMessageContainer/PanelContainer" unique_id=1257019059]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="ThanksMessageContainer/PanelContainer/VBoxContainer" unique_id=743819323]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/Control" unique_id=995437799]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -21.0
+offset_right = 250.0
+offset_bottom = 2.0
+grow_vertical = 0
+theme = ExtResource("17_v6wry")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "P:/.../Thanks_for_Playing.txt"
+
+[node name="CloseButton" type="TextureButton" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/Control" unique_id=286590093]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -17.0
+offset_top = -20.0
+offset_bottom = -3.0
+grow_horizontal = 0
+texture_normal = ExtResource("18_iy5fj")
+texture_pressed = ExtResource("19_fi1ig")
+
+[node name="InfoButton" type="TextureButton" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/Control" unique_id=1295525169]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = -20.0
+offset_right = -19.0
+offset_bottom = -3.0
+grow_horizontal = 0
+texture_normal = ExtResource("20_hicmu")
+texture_pressed = ExtResource("21_1vu1r")
+
+[node name="PanelContainer" type="PanelContainer" parent="ThanksMessageContainer/PanelContainer/VBoxContainer" unique_id=2093118397]
+layout_mode = 2
+size_flags_vertical = 3
+theme = SubResource("Theme_hicmu")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer" unique_id=151416237]
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=962551105]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=926760756]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("17_v6wry")
+text = "You beat the Pages Demo"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=280832836]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("17_v6wry")
+theme_override_font_sizes/normal_font_size = 24
+text = "Congradulations!"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="HSeparator2" type="HSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=2023602842]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/PanelContainer/VBoxContainer" unique_id=1034836387]
+layout_mode = 2
+theme = ExtResource("17_v6wry")
+text = "That's all for now, but stay tuned for future updates including:
+New Maps, Enemies, Advance Titles, and of course, More Pages!"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ButtonsContainer" type="HBoxContainer" parent="ThanksMessageContainer/PanelContainer/VBoxContainer" unique_id=1299773834]
+layout_mode = 2
+
+[node name="VSeparator" type="VSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=1405469559]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CancelButton" type="Button" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=2142163461]
+visible = false
+custom_minimum_size = Vector2(67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("17_v6wry")
+text = " Cancel "
+
+[node name="VSeparator2" type="VSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=2061223208]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator4" type="VSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=1697118111]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="OkButton" type="Button" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=848218759]
+custom_minimum_size = Vector2(67, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("17_v6wry")
+text = "Done"
+
+[node name="VSeparator3" type="VSeparator" parent="ThanksMessageContainer/PanelContainer/VBoxContainer/ButtonsContainer" unique_id=1453275349]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 3

@@ -91,7 +91,7 @@ func _process(_delta: float) -> void:
 				handle_loaded_scene()
 
 func handle_loaded_scene():
-	printerr("handle_loaded_scene")
+	#printerr("handle_loaded_scene")
 	var new_node = _loaded_resource.instantiate()
 	if new_node is CombatRootControl:
 		_waiting_for_combat = true

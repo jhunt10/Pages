@@ -157,6 +157,7 @@ func _build_tab_bar():
 				tab_bar.add_tab(sub_actor.get_display_name())
 				tab_bar.set_tab_metadata(index, sub_actor.Id)
 				index += 1
+			tab_bar.show()
 		else:
 			_filtered_actor_id = null
 			tab_bar.hide()

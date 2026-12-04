@@ -46,9 +46,6 @@ func set_current_scene(scene):
 	current_scene = scene
 	self.add_child(scene)
 
-func start_combat(map_scene_path):
-	LoadManager.load_combat(map_scene_path)
-
 func start_game():
 	if !ActionLibrary.Instance: var _lib = ActionLibrary.new()
 	if !ItemLibrary.Instance: var _lib = ItemLibrary.new()
@@ -197,9 +194,12 @@ func open_effect_editor():
 	var page_editor = load("res://Scenes/Editors/EffectEditor/effect_editor_control_scene.tscn").instantiate()
 	center_container.add_child(page_editor)
 
-var dev_tools_menu
+var dev_tools_menu:DevToolsMenu
 func open_dev_tools():
 	if dev_tools_menu:
+		if dev_tools_menu.get_parent() == self:
+			self.remove_child(dev_tools_menu)
+			self.add_child(dev_tools_menu)
 		return
 	dev_tools_menu = load("res://Scenes/DevTools/dev_tools_menu.tscn").instantiate()
 	if current_scene is CombatRootControl:

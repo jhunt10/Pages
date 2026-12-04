@@ -25,7 +25,7 @@ func add_actor_to_party(actor)->BaseActor:
 	# Find actor from Sting
 	if actor is String:
 		# Assume Id and check if actor exists 
-		var existing_actor = ActorLibrary.get_actor(actor)
+		var existing_actor = ActorLibrary.get_actor(actor, false)
 		if existing_actor:
 			actor = existing_actor
 		else:
@@ -107,10 +107,11 @@ func start_new_story():
 			_party_actor_ids.append(player_id)
 			set_unlocked_skills_for_actor(_new_player, {})
 			add_encounter_with_actor(_new_player)
-	# Add Dev Win
-	var dev_win_page = ItemLibrary.get_static_inst_of_item("Dev_KillAll")
-	if dev_win_page :
-		PlayerInventory.add_item(dev_win_page, 1)
+	## Add Dev Win
+	#var dev_win_page = ItemLibrary.get_static_inst_of_item("Dev_KillAll")
+	#if dev_win_page :
+		#PlayerInventory.add_item(dev_win_page, 1)
+	
 	# Add all pages
 	#var has_pages = []
 	#for actor:BaseActor in list_party_actors():
@@ -145,6 +146,28 @@ func start_new_story():
 	_session_start_unix_time = Time.get_unix_time_from_system()
 	#load_next_story_scene()
 	MainRootNode.Instance.open_camp_menu()
+
+func progress_story()->Dictionary:
+	var changes = {}
+	var story_index = StoryState._story_stage_index
+	var new_actor_key = ""
+	match story_index:
+		0: 
+			new_actor_key = "RogueTemplate"
+			StoryState.set_story_flag("ShopIndex", 1)
+			changes['UnlockedShop'] = true
+		1: 
+			new_actor_key = "PriestTemplate"
+			StoryState.set_story_flag("ShopIndex", 2)
+		2: 
+			new_actor_key = "MageTemplate"
+			StoryState.set_story_flag("ShopIndex", 3)
+	if new_actor_key:
+		var new_actor:BaseActor = StoryState.add_actor_to_party(new_actor_key)
+		changes['AddedActor'] = new_actor
+	if _story_stage_index < 3:
+		StoryState._story_stage_index += 1
+	return changes
 
 func load_next_story_scene():
 	#var next_scene_data = StatcStoryStages.get_stage_data(_story_stage_index + 1)

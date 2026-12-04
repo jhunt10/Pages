@@ -14,7 +14,7 @@
 [ext_resource type="Theme" uid="uid://dwinll8pgdjhc" path="res://assets/Themes/standard_theme.tres" id="9_deqg2"]
 [ext_resource type="PackedScene" uid="uid://ybkww8wk3awm" path="res://Scenes/UiNodes/StatLabelContainer/stat_label_container.tscn" id="10_vneaf"]
 
-[node name="DevToolsMenu" type="Control" unique_id=865281966 node_paths=PackedStringArray("close_button", "reload_stuff_button", "create_page_items_button", "items_to_inventory_button", "add_item_menu_button", "add_xp_menu_button", "unlock_actor_records_button", "add_item_menu")]
+[node name="DevToolsMenu" type="Control" unique_id=865281966 node_paths=PackedStringArray("close_button", "reload_stuff_button", "create_page_items_button", "items_to_inventory_button", "add_item_menu_button", "add_xp_menu_button", "unlock_actor_records_button", "progress_story_button", "add_item_menu")]
 z_index = 999
 z_as_relative = false
 layout_mode = 3
@@ -31,13 +31,14 @@ items_to_inventory_button = NodePath("BackPatchContainer/BoxContainer/AddItemsTo
 add_item_menu_button = NodePath("BackPatchContainer/BoxContainer/AddItemMenuButton")
 add_xp_menu_button = NodePath("BackPatchContainer/BoxContainer/AddXpMenuButton")
 unlock_actor_records_button = NodePath("BackPatchContainer/BoxContainer/UnlockActorsButton")
+progress_story_button = NodePath("BackPatchContainer/BoxContainer/ProgressStoryButton")
 add_item_menu = NodePath("AddItemMenu")
 
 [node name="BackPatchContainer" type="Container" parent="." unique_id=31831404 node_paths=PackedStringArray("background", "inner_container")]
-custom_minimum_size = Vector2(301, 266)
+custom_minimum_size = Vector2(301, 301)
 layout_mode = 0
 offset_right = 301.0
-offset_bottom = 266.0
+offset_bottom = 301.0
 script = ExtResource("2_fwuqo")
 background = NodePath("NinePatchRect")
 inner_container = NodePath("BoxContainer")
@@ -91,12 +92,16 @@ text = "Add 100xp to All Party"
 layout_mode = 2
 text = "Unlock all Actor Records"
 
+[node name="ProgressStoryButton" type="Button" parent="BackPatchContainer/BoxContainer" unique_id=1658838742]
+layout_mode = 2
+text = "Progress Story"
+
 [node name="AddItemMenu" type="Control" parent="." unique_id=609032139 node_paths=PackedStringArray("close_button", "item_options_button", "spinner", "confirm_button")]
 anchors_preset = 0
-offset_left = 4.0
-offset_top = 269.0
-offset_right = 44.0
-offset_bottom = 309.0
+offset_left = 5.0
+offset_top = 297.0
+offset_right = 45.0
+offset_bottom = 337.0
 script = ExtResource("4_qh0dk")
 close_button = NodePath("BackPatch/BoxContainer/TitleContainer/ExitButton")
 item_options_button = NodePath("BackPatch/BoxContainer/LoadedOptionButton")
@@ -303,10 +308,10 @@ mouse_over_parent = NodePath("../../../..")
 
 [node name="AggroMenu" type="Control" parent="." unique_id=1348014628 node_paths=PackedStringArray("close_button", "actors_options_button", "list_container", "premade_label")]
 anchors_preset = 0
-offset_left = 20.0
-offset_top = 402.0
-offset_right = 60.0
-offset_bottom = 442.0
+offset_left = 21.0
+offset_top = 430.0
+offset_right = 61.0
+offset_bottom = 470.0
 script = ExtResource("6_sbyrl")
 close_button = NodePath("BackPatch/BoxContainer/TitleContainer/ExitButton")
 actors_options_button = NodePath("BackPatch/BoxContainer/LoadedOptionButton")

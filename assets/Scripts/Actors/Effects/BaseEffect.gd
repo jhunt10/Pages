@@ -406,14 +406,18 @@ func trigger_other_effect_to_be_added(game_state:GameStateData, other_effect:Bas
 	check_duration(EffectTriggers.OnOtherEffectToBeAdded, game_state)
 
 func trigger_on_page_use(page:PageItemAction, game_state:GameStateData, after_use=false):
+	# Check each sub effect with OnPageUse trigger
 	for sub_effect_key in _triggers_to_sub_effect_keys.get(EffectTriggers.OnPageUse, []):
 		var sub_effect_data = _sub_effects_data[sub_effect_key]
+		# Get Page Trigger Conditions
 		var page_use_trigger_condition = sub_effect_data.get("OnPageUseTriggerCondition")
 		if page_use_trigger_condition:
+			# Skip if TagFilters don't apply
 			if not TagHelper.check_tag_filters("PageTagFilters", page_use_trigger_condition, page):
 				continue
 			if page_use_trigger_condition.get("TriggerAfterUse", false) != after_use:
 				continue
+				
 		var sub_effect = _get_sub_effect_script(sub_effect_key)
 		if sub_effect:
 			sub_effect.on_effect_trigger(self, sub_effect_data, EffectTriggers.OnPageUse, game_state)

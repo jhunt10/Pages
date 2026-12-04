@@ -2,7 +2,7 @@
 	"ChannelMagic_PageEffect": {
 		"!ObjectScript": "res://assets/Scripts/Actors/Effects/BaseEffect.gd",
 		"#ObjDetails": {
-			"Description": "@@#Color:Red:+10%@@ @@#Stat:MagAttack@@ per stack",
+			"Description": "@@#Color:Red:+100%@@ @@#Stat:MagAttack@@ per stack",
 			"DisplayName": "Channeling    ",
 			"LargeIcon": "Sprites/ChannelEffect_Icon.png",
 			"ObjectType": "Effect",
@@ -33,7 +33,7 @@
 				"ChannelStatMod": {
 					"ModType": "Scale",
 					"StatName": "MagAttack",
-					"PerStack": 0.1,
+					"PerStack": 1,
 					"Value": 1.0
 				}
 			},
@@ -47,7 +47,7 @@
 						"TriggerAfterUse": true,
 						"PageTagFilters": [
 							{
-								"RequireAllTags":["Spell"]
+								"RequireAllTags":["Attack"]
 							}
 						],
 						"PageTagFiltersReqAll": true

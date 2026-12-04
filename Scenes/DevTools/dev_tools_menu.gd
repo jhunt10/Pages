@@ -8,6 +8,7 @@ extends Control
 @export var add_item_menu_button:Button
 @export var add_xp_menu_button:Button
 @export var unlock_actor_records_button:Button
+@export var progress_story_button:Button
 
 @export var add_item_menu:AddItemMenu
 
@@ -20,9 +21,15 @@ func _ready() -> void:
 	reload_stuff_button.pressed.connect(reload_stuff)
 	add_xp_menu_button.pressed.connect(add_xp_to_party)
 	unlock_actor_records_button.pressed.connect(unlock_actors)
+	progress_story_button.pressed.connect(progress_story)
 	if CombatRootControl.Instance:
 		CombatRootControl.Instance.camera.freeze_camera()
 	pass # Replace with function body.
+
+func progress_story():
+	StoryState.progress_story()
+	MainRootNode.Instance.open_camp_menu("", true)
+	MainRootNode.Instance.open_dev_tools()
 
 func close_menu():
 	self.queue_free()
