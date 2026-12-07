@@ -23,26 +23,62 @@ static func DoThing():
 
 static func search_files():
 	var sufixes = ["_PageDefs", "_ItemDefs", "_ActorDefs", "_EffectDefs"]
-	var files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
-	var good_files = []
-	var bad_files = []
-	for file:String in files:
-		var match_sufix = false
-		var file_name = file.trim_suffix(".def")
-		for suf in sufixes:
-			if file_name.ends_with(suf):
-				match_sufix = true
-				break
-		if not match_sufix:
-			print(file)
-			bad_files.append(file)
+	#var files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
+	#files.append_array(BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json"))
+	var defs = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".def")
+	var jsons = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json")
+	var matches = []
+	var to_delete = []
+	var to_check = []
+	var old_no_ext = []
+	var new_no_ext = []
+	for file:String in jsons:
+		var no_ext = file.trim_suffix(".json")
+		new_no_ext.append(no_ext)
+	
+	for file in defs:
+		var no_ext = file.trim_suffix(".def")
+		if new_no_ext.has(no_ext):
+			to_delete.append(no_ext)
 		else:
-			good_files.append(file)
-	print("Good Count: " + str(good_files.size()))
-	print("Bad Count: " + str(bad_files.size()))
-	for file:String in good_files:
-		var dest_file = file.replace(".def", ".json")
-		DirAccess.copy_absolute(file, dest_file)
+			to_check.append(no_ext)
+	
+	print(to_delete)
+	print("\n\n")
+	print(to_check)
+	for file in to_delete:
+		var file_path = file + ".def"
+		DirAccess.remove_absolute(file_path)
+		
+	#for file:String in files:
+		#var match_sufix = false
+		#var file_name = file.trim_suffix(".def")
+		#if file.ends_with(".def"):
+			#defs.append(file_name)
+		##for suf in sufixes:
+			##if file_name.ends_with(suf):
+				##match_sufix = true
+				##break
+		##if not match_sufix:
+			##print(file)
+			##bad_files.append(file)
+		#if file.ends_with(".json"):
+			#jsons.append(file.trim_prefix(".json"))
+		##else:
+			##good_files.append(file)
+	#for file_name in defs:
+		#print(file_name)
+		#if jsons.has(file_name):
+			#good_files.append(file_name)
+		#else:
+			#bad_files.append(file_name)
+	#print("Good Count: " + str(good_files.size()))
+	#print("Bad Count: " + str(bad_files.size()))
+	#print(defs)
+	#print(jsons)
+	#for file:String in good_files:
+		#var dest_file = file.replace(".def", ".json")
+		#DirAccess.copy_absolute(file, dest_file)
 	#var json_files = BaseLoadObjectLibrary._search_for_files("res://ObjectDefs/", ".json")
 	#for file:String in json_files:
 		#print(file)

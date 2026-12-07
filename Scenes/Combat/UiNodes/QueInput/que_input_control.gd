@@ -309,7 +309,6 @@ func _page_button_pressed(_index, key_name):
 		return
 	if _actor.Que.is_ready():
 		return
-	print("DCX: PageButtonPressed: " + key_name)
 	var action:PageItemAction = _actor.get_action_page(key_name)
 	var on_que_options = action.get_on_que_options(_actor, CombatRootControl.Instance.GameState)
 	if on_que_options and on_que_options.size() > 0:
