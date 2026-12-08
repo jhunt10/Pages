@@ -58,6 +58,13 @@ var _dragging:bool = false
 var _button_down_pos
 var _drag_dead_zone = 10
 
+static var can_change_equipment:bool:
+	get:
+		if MainRootNode.Instance.current_scene is CombatRootControl:
+			if not CombatRootControl.is_testing_map:
+				return false
+		return true
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	close_button.pressed.connect(_on_close)
@@ -204,7 +211,8 @@ func _process(_delta: float) -> void:
 	if not _dragging and _button_down_pos:
 		var mouse_pos = self.get_local_mouse_position()
 		if mouse_pos.distance_to(_button_down_pos) > _drag_dead_zone:
-			start_dragging()
+			if can_change_equipment:
+				start_dragging()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and _current_details_card:
@@ -338,14 +346,6 @@ func start_dragging():
 		#var mouse_pos = get_global_mouse_position()
 		mouse_control.show()
 		if LOGGING: print("StartDragging: SelectedItem: %s" % [_selected_item.Id])
-
-func start_dragging_item():
-	_dragging = true
-	if _pressed_item:
-		mouse_control.set_drag_item(_pressed_item)
-		mouse_control.position = _button_down_pos - mouse_control.offset
-		mouse_control.show()
-		print("StartDragging: SelectedItem: %s" % [_pressed_item.Id])
 
 func stop_dragging():
 	if not _dragging:

@@ -46,9 +46,9 @@ static func search_files():
 	print(to_delete)
 	print("\n\n")
 	print(to_check)
-	for file in to_delete:
-		var file_path = file + ".def"
-		DirAccess.remove_absolute(file_path)
+	#for file in to_delete:
+		#var file_path = file + ".def"
+		#DirAccess.remove_absolute(file_path)
 		
 	#for file:String in files:
 		#var match_sufix = false

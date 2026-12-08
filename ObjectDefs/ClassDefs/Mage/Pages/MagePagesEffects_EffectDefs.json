@@ -2,7 +2,7 @@
 	"ChannelMagic_PageEffect": {
 		"!ObjectScript": "res://assets/Scripts/Actors/Effects/BaseEffect.gd",
 		"#ObjDetails": {
-			"Description": "@@#Color:Red:+100%@@ @@#Stat:MagAttack@@ per stack",
+			"Description": "@@#Color:Red:+120%@@ @@#Stat:MagAttack@@ per stack",
 			"DisplayName": "Channeling    ",
 			"LargeIcon": "Sprites/ChannelEffect_Icon.png",
 			"ObjectType": "Effect",
@@ -33,7 +33,7 @@
 				"ChannelStatMod": {
 					"ModType": "Scale",
 					"StatName": "MagAttack",
-					"PerStack": 1,
+					"PerStack": 1.2,
 					"Value": 1.0
 				}
 			},
@@ -66,7 +66,7 @@
 	"PoisonZoneEffect": {
 		"!ObjectScript": "res://assets/Scripts/Actors/Effects/BaseEffect.gd",
 		"#ObjDetails": {
-			"Description": "Take @@#DmgData:EffectDamage@@ at the end of each @@#Color:Red:Turn@@.",
+			"Description": "Take @@#DmgData:EffectDamage@@ at the end of @@#Color:Red:Their Turn@@.",
 			"DisplayName": "Poison Gas",
 			"LargeIcon": "Sprites/PoisonZone_Icon.png",
 			"ObjectType": "Effect",

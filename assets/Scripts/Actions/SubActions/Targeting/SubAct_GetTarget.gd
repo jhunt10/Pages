@@ -65,6 +65,13 @@ func do_thing(parent_action:PageItemAction, subaction_data:Dictionary, metadata,
 	if actor.is_player:
 		if target_hints.keys().has("SkipAllies"):
 			var target_actor_ids = selection_data.list_potential_targets()
+			var has_non_ally = false
+			for target_id:String in target_actor_ids:
+				if not target_id.begins_with("Player"):
+					has_non_ally = true
+			if not has_non_ally:
+				return BaseSubAction.Failed
+					
 			pass
 		if target_hints.keys().has("AutoSelectOne"):
 			if potential_target_count == 1:

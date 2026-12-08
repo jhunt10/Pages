@@ -1,5 +1,6 @@
 class_name SaveLoadHandler
 
+const SaveVersionId = "0"
 const SAVE_DATA_PATH = "user://saves/"
 
 static var last_save_id:String
@@ -43,6 +44,7 @@ static func write_save_data(save_name:String)->String:
 	var save_file_path = SAVE_DATA_PATH.path_join(save_id+".json")
 	var save_file = FileAccess.open(save_file_path, FileAccess.WRITE)
 	var save_data = StoryState.build_save_data()
+	save_data['SaveVersion'] = SaveVersionId
 	save_file.store_string(JSON.stringify(save_data))
 	
 	# Save Meta Data
@@ -64,7 +66,8 @@ static func _build_save_meta_data(save_name:String, save_id:String):
 		"SaveDate": Time.get_datetime_string_from_system(false, true),
 		"RunTime": Time.get_time_string_from_unix_time(floori(StoryState.get_runtime_untix_time())),
 		"Location": StoryState.get_location(),
-		"Party":party
+		"Party":party,
+		"SaveVersion": SaveVersionId
 	}
 
 static func load_save_data(save_id:String, go_to_camp:bool=true):

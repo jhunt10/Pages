@@ -26,10 +26,8 @@ func _process(delta: float) -> void:
 		return
 	elif show_time > 0:
 		show_time -= delta
-		print("DropCard: " + str(show_time))
 	elif self.modulate.a > 0:
 		self.modulate.a -= fade_speed * delta
 	else:
 		_is_finiashed = true
-		print("DropCard: finish" + str(show_time))
 		finished.emit()

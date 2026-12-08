@@ -175,10 +175,10 @@ func sync(skip_animations:bool=false):
 	if skip_animations:
 		background_panel.force_fill = true
 	
-		
+	var can_make_changes = CharacterMenu.can_change_equipment
 		
 	unspent_points_label.text = str(remaining_points)
-	if remaining_points == 0:
+	if remaining_points == 0 or not can_make_changes:
 		remaining_points_display.hide()
 	else:
 		remaining_points_display.show()
@@ -196,6 +196,8 @@ func sync(skip_animations:bool=false):
 					p1_is_unlocked = true
 					p2_is_unlocked = true
 				var can_unlock_either = y_index-1 <= spent_points and remaining_points > 0
+				if not can_make_changes:
+					can_unlock_either = false
 				var paired_skill_node:PairedSkillTreeNode = node_data.get("Node")
 				if paired_skill_node:
 					paired_skill_node.set_unlock_state(node_data.get("PairType"), p1_is_unlocked, p2_is_unlocked, can_unlock_either)
@@ -209,6 +211,8 @@ func sync(skip_animations:bool=false):
 				var can_unlock = y_index-1 <= spent_points and remaining_points > 0
 				var parent_id = node_data.get("ParentSkillKey")
 				if parent_id and not _unlocked_skills.keys().has(parent_id):
+					can_unlock = false
+				if not can_make_changes:
 					can_unlock = false
 				var skill_node:SkillTreeNode = node_data.get("Node")
 				if skill_node:
@@ -344,7 +348,8 @@ func on_node_button_up(skill_node_key, args):
 		confirm_text = "Unlock"
 		disabled = false
 	if Input.is_key_pressed(KEY_CTRL):
-		on_node_confirmed(page_item, skill_node_key, args)
+		if CharacterMenu.can_change_equipment:
+			on_node_confirmed(page_item, skill_node_key, args)
 	else:
 		create_details_card(
 			page_item, 

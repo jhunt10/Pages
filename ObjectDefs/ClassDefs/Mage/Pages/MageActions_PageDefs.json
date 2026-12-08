@@ -3,7 +3,7 @@
 		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
 		"!ParentKey": "#BaseApplySelfBuffAction",
 		"#ObjDetails": {
-			"Description": "Spend time focusing your magic to empower your next spell.\n\nGain @@#Color:Blue:Channel@@: @@#Color:Red:+100%@@@@#Stat:MagAttack@@ per stack (Max @@#Color:Red:5@@) All stacks are consumed on using a @@#Tag:Attack:Attack Action@@.",
+			"Description": "Spend time focusing your magic to empower your next spell.\n\nGain @@#Color:Blue:Channel@@: @@#Color:Red:+120%@@@@#Stat:MagAttack@@ per stack (Max @@#Color:Red:5@@) All stacks are consumed on using a @@#Tag:Attack:Attack Action@@.",
 			"DisplayName": "Channel",
 			"LargeIcon": "Sprites/Channel_Icon.png",
 			"ObjectType": "Item",
@@ -24,7 +24,7 @@
 					"EffectDataDef": {
 						"EffectDetails": {
 							"DurationData": {
-								"BaseDuration": 2.0
+								"BaseDuration": 2
 							}
 						}
 					},
@@ -1054,12 +1054,12 @@
 			"Value": 50.0
 		},
 		"PageData": {
-			"PageRequirements": {
+			"_PageRequirements": {
 				"ConflictingPages": [],
 				"IncompatiblePages": [],
 				"TitleReq": "Match"
 			},
-			"SourceTitle": "Mage"
+			"_SourceTitle": "Mage"
 		},
 		"_DefVersion": "1"
 	},

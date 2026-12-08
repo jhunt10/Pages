@@ -27,6 +27,6 @@ func set_item(actor:BaseActor, que:BaseQueEquipment):
 			continue
 		var new_label:ItemCard_PageSetLabel = premade_page_set_label.duplicate()
 		new_label.tag_label.text = page_set['DisplayName']
-		new_label.count_label.text = str(page_set['Count'])
+		new_label.count_label.text = str(int(page_set['Count']))
 		page_sets_container.add_child(new_label)
 		new_label.show()

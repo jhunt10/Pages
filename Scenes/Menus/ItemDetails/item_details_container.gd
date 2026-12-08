@@ -28,9 +28,28 @@ func set_detail_container_item(actor:BaseActor, item:BaseItem):
 	icon_background.texture = item.get_rarity_background()
 	icon.texture = item.get_small_icon()
 	title_lable.text = item.get_display_name()
-	rarity_lable.text = item.get_rarity_string() + " " + item.get_taxonomy_leaf()
+	
+	var hide_value = false
+	
+	# Get small text under Item Name
+	var sub_label_text = ""
+	if item is BasePageItem:
+		# Title Specific Page
+		var source_title = item.get_source_title()
+		if source_title:
+			sub_label_text = source_title + " " + item.get_taxonomy_leaf()
+			hide_value = true
+			# Shared Page
+			if item.get_tags().has("Shared"):
+				sub_label_text = "Shared" + " " + item.get_taxonomy_leaf()
+	# Default to rarity
+	if sub_label_text == "":
+		sub_label_text = item.get_rarity_string() + " " + item.get_taxonomy_leaf()
+	rarity_lable.text = sub_label_text
+	
+	
 	var item_value:int = item.get_item_value()
-	if item_value > 0:
+	if item_value > 0 and not hide_value:
 		value_lable.text = str(item_value)
 		value_icon.show()
 		value_lable.show()

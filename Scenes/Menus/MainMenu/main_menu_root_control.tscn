@@ -82,6 +82,7 @@ layout_mode = 2
 
 [node name="OptionsContainer" type="VBoxContainer" parent="MainMenuRootControl" unique_id=1245416537]
 layout_mode = 2
+theme_override_constants/separation = 8
 alignment = 1
 
 [node name="TutorialContainer" type="HBoxContainer" parent="MainMenuRootControl/OptionsContainer" unique_id=1858705647]
@@ -247,14 +248,16 @@ layout_mode = 2
 text = "Load"
 
 [node name="Data_OptionLabel" parent="MainMenuRootControl/OptionsContainer" unique_id=1144833048 instance=ExtResource("8_8yy81")]
+visible = false
 layout_mode = 2
 text = "Data"
 
 [node name="Quit_OptionLabel" parent="MainMenuRootControl/OptionsContainer" unique_id=298138740 instance=ExtResource("8_8yy81")]
 layout_mode = 2
-text = "Close"
+text = "Quit"
 
 [node name="Label" type="Label" parent="MainMenuRootControl/OptionsContainer" unique_id=262225648]
+visible = false
 layout_mode = 2
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MainMenuRootControl" unique_id=531032398]

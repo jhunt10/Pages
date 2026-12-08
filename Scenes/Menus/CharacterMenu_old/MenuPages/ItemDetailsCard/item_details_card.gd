@@ -166,7 +166,7 @@ func set_detail_card_item(actor:BaseActor, item:BaseItem, confirm_button_text:St
 	item_details_container.set_detail_container_item(actor, item)
 	
 	# Hide Confirm Button in combat
-	if MainRootNode.Instance.current_scene is CombatRootControl:
+	if not CharacterMenu.can_change_equipment:
 		confirm_button_background.hide()
 	else:
 		# Hide Confirm Button for Titles

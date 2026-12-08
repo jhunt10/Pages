@@ -30,6 +30,8 @@ func _process(delta: float) -> void:
 func _load_mini_details():
 	var page_key = thing_def.get("ItemKey", "")
 	var page = ItemLibrary.get_item(page_key)
+	if !page:
+		return
 	title_label.text = page.get_display_name()
 	if title_label.text == "":
 		title_label.text = "["+page._key+"}"

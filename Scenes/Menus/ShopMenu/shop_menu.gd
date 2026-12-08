@@ -137,10 +137,11 @@ func get_shop_data()->Dictionary:
 	if shop_index >= 3:
 		shop_data['Ammo'].append("Gen_Ammo")
 		shop_data['Potions'].append("HealthPotionL")
-		shop_data['Bombs'] = ["BombBasicItem", "BombColdItem", "BombFireItem", "BombShockItem", "BombPoisonItem", "BombGreaseItem"]
+		shop_data['Bombs'] = ["BombBasicItem", "BombColdItem", "BombFireItem", "BombShockItem", "BombPoisonItem"]
 		shop_data['Weapons'].append_array(["StoneClub_Weapon", "FireSword_Weapon", "IceKnife_Weapon"])
 		shop_data['Shields'].append("TowerShield")
 		shop_data['Utility Pages'].append("ThrowBombPage")
+		shop_data['Move Pages'].append_array(["MoveLeft", "MoveRight"])
 	return shop_data
 
 func _on_catagory_selected(sub_list:ShopSubItemList):

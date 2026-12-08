@@ -17,7 +17,7 @@ func _ready() -> void:
 	close_button.pressed.connect(close_menu)
 	create_page_items_button.pressed.connect(do_the_thing)
 	items_to_inventory_button.pressed.connect(items_to_inventory)
-	add_item_menu_button.pressed.connect(add_item_menu.show)
+	add_item_menu_button.pressed.connect(add_money)
 	reload_stuff_button.pressed.connect(reload_stuff)
 	add_xp_menu_button.pressed.connect(add_xp_to_party)
 	unlock_actor_records_button.pressed.connect(unlock_actors)
@@ -98,7 +98,7 @@ func items_to_inventory():
 			if !new_item:
 				printerr("DevTools.items_to_inventory: Failed to create item '%s'." % [new_item_id])
 			else:
-				PlayerInventory.add_item(new_item, 1, true)
+				PlayerInventory.add_item(new_item, 1, false)
 			
 
 func add_xp_to_party():
@@ -110,3 +110,6 @@ func add_xp_to_party():
 func unlock_actors():
 	for actor_key in ActorLibrary.list_all_actor_keys():
 		StoryState.add_encounter_with_actor(actor_key)
+
+func add_money():
+	StoryState.add_money(1000)

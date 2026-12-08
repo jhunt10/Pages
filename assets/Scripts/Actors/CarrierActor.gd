@@ -67,11 +67,7 @@ func add_carried_actor(actor, supress_change:bool=false):
 	adding_actor.parent_carrier_actor_id = self.Id
 	adding_actor.page_list_changed.connect(self.page_list_changed.emit)
 	if not supress_change:
-		sprite._build_sprite_sheet()
-		stats.recache_stats()
-		self.page_list_changed.emit()
-		carried_actors_changed.emit()
-		self.Que.action_que_changed.emit()
+		handle_carried_change()
 
 func remove_held_actor(actor, supress_change:bool=false):
 	if actor is String:
@@ -83,12 +79,13 @@ func remove_held_actor(actor, supress_change:bool=false):
 	if actor.parent_carrier_actor_id == self.Id:
 		actor.parent_carrier_actor_id = null
 	if not supress_change:
-		sprite._build_sprite_sheet()
-		stats.recache_stats()
-		self.page_list_changed.emit()
-		carried_actors_changed.emit()
-	
+		handle_carried_change()
 
+func handle_carried_change():
+	sprite._build_sprite_sheet()
+	stats.recache_stats()
+	self.page_list_changed.emit()
+	carried_actors_changed.emit()
 # Used by Que Input Control
 func get_action_list()->Array:
 	var list = super()

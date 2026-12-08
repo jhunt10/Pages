@@ -77,7 +77,7 @@ static func un_deploy_preview(actor):
 		CombatRootControl.Instance.QueController.clear_and_check_ques()
 	
 
-static func merge_actors(actor_a, actor_b, preview_deployment:bool=false):
+static func merge_actors(actor_a, actor_b, preview_deployment:bool=false, delay_merge:bool=false):
 	var deployed_actor = actor_a
 	if deployed_actor is String:
 		deployed_actor = CombatRootControl.Instance.GameState.get_actor(deployed_actor)
@@ -97,16 +97,16 @@ static func merge_actors(actor_a, actor_b, preview_deployment:bool=false):
 	if CombatRootControl.is_valid():
 		CombatRootControl.Instance.GameState.remove_actor_from_map(deployed_actor)
 		if not preview_deployment:
-			var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
-			if deployed_node:
-				deployed_node.cancel_move_animation()
+			var prev_deployed_node = CombatRootControl.get_actor_node(deployed_actor)
+			if prev_deployed_node:
+				prev_deployed_node.cancel_move_animation()
 			CombatRootControl.Instance.QueController.remove_action_que(deployed_actor.Que)
 	
 		var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
 		if deployed_node:
 			deployed_node.hide()
 	
-	carrier_actor.add_carried_actor(deployed_actor)
+	carrier_actor.add_carried_actor(deployed_actor, delay_merge)
 	
 	if CombatRootControl.is_valid():
 		if not preview_deployment:
@@ -146,11 +146,12 @@ static func recall_actor(actor_a, actor_b):
 	var deployed_node = CombatRootControl.get_actor_node(deployed_actor)
 	deployed_node.cancel_move_animation()
 	#var carrier_node = get_actor_node(carrier_actor)
-	merge_actors(deployed_actor, carrier_actor)
+	merge_actors(deployed_actor, carrier_actor, false, true)
 	var vfx = VfxHelper.create_vfx_on_actor(carrier_actor, "RecallActorVfx", {}, deployed_actor)
 	vfx.finished.connect(on_recall_finish.bind(deployed_actor, carrier_actor))
 
 static func on_recall_finish(_deployed_actor, _carrier_actor):
 	CombatRootControl.Instance.QueController.clear_and_check_ques()
+	_carrier_actor.handle_carried_change()
 	#var deployed_node = get_actor_node(deployed_actor)
 	#deployed_node.damage_animation_player.play()

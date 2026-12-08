@@ -109,7 +109,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_ufdhk")
 theme_override_font_sizes/normal_font_size = 32
-text = "What shall our hero do next?"
+text = "Our hero(s) decide to..."
 
 [node name="CampOptionsContainer" type="NinePatchRect" parent="." unique_id=247737388]
 layout_mode = 1
@@ -1127,7 +1127,7 @@ layout_mode = 2
 theme = ExtResource("3_ufdhk")
 theme_override_colors/font_color = Color(0.498039, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
-text = "ack at Camp..."
+text = "ack at Camp,"
 
 [node name="VSeparator" type="VSeparator" parent="TitleContainer" unique_id=1886957894]
 self_modulate = Color(1, 1, 1, 0)
@@ -1137,7 +1137,7 @@ size_flags_horizontal = 3
 [node name="HBoxContainer" type="HBoxContainer" parent="TitleContainer" unique_id=547016102 node_paths=PackedStringArray("label")]
 layout_mode = 2
 script = ExtResource("14_fdnmj")
-label = NodePath("TitleLabel")
+label = NodePath("MoneyLabel")
 
 [node name="TextureRect" type="TextureRect" parent="TitleContainer/HBoxContainer" unique_id=52592436]
 self_modulate = Color(0.498039, 0, 0, 1)
@@ -1145,7 +1145,7 @@ custom_minimum_size = Vector2(28, 32)
 layout_mode = 2
 texture = ExtResource("15_axj4f")
 
-[node name="TitleLabel" type="Label" parent="TitleContainer/HBoxContainer" unique_id=1862567525]
+[node name="MoneyLabel" type="Label" parent="TitleContainer/HBoxContainer" unique_id=1862567525]
 self_modulate = Color(0.498039, 0, 0, 1)
 layout_mode = 2
 theme = ExtResource("3_ufdhk")
