@@ -169,8 +169,8 @@ func apply_damage_event(damage_event:DamageEvent, trigger_effect:bool=false, gam
 	var damage = damage_event.final_damage
 	var cur_hp = current_health 
 	var new_hp = max(min(cur_hp - damage, max_health), 0)
-	#if LOGGING:
-	print("Taking Damage %s: Current: %s | Damage: %s | new: %s" % [ _actor.Id, cur_hp, damage, new_hp])
+	if LOGGING:
+		print("Taking Damage %s: Current: %s | Damage: %s | new: %s" % [ _actor.Id, cur_hp, damage, new_hp])
 	_cached_stats[StatHelper.HealthCurrent] = new_hp
 	if current_health <= 0 and CombatRootControl.Instance:
 		CombatRootControl.Instance.kill_actor(_actor)

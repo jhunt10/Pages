@@ -166,7 +166,7 @@ func _sync():
 	
 	_last_synced_value = new_val
 	_hold_for_change = true
-	print("Last Sync Value: " + str(_last_synced_value))
+	#print("Last Sync Value: " + str(_last_synced_value))
 
 func set_color(color:Color):
 	if bar_holder == null:

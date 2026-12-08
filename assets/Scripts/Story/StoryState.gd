@@ -235,7 +235,7 @@ func set_unlocked_skills_for_actor(actor:BaseActor, setting_skills:Dictionary):
 	var actor_id = actor.Id
 	var unlocked_skills = {}
 	var always_skills = []
-	print("StoryState Set Skill: %s : %s" % [actor_id, setting_skills])
+	#print("StoryState Set Skill: %s : %s" % [actor_id, setting_skills])
 	var tree_data = get_skill_tree_data_for_actor(actor)
 	var items_to_move = {
 		"AddToInventory":[],

@@ -1,5 +1,7 @@
 class_name UiStateController
 
+const LOGGING = false
+
 enum UiStates {ActionInput, ExecRound, PauseMenu, CharacterSheet, PlaceActors, DeployActor, DeployOnQue, EndScreen, SpawnActor}
 
 var _state_scripts = {
@@ -32,7 +34,8 @@ func handle_input(event:InputEvent):
 		current_ui_state.handle_input(event)
 
 func set_ui_state(state:UiStates, args:Dictionary={}, clear_stack:bool=false):
-	print("Setting UI State: %s" %[UiStates.keys()[int(state)]])
+	if LOGGING:
+		print("Setting UI State: %s" %[UiStates.keys()[int(state)]])
 	var path = _state_scripts[state]
 	set_ui_state_from_path(path, args, clear_stack)
 
@@ -42,7 +45,8 @@ func set_ui_state_from_path(path, args, clear_stack:bool=false):
 	if current_ui_state:
 		current_ui_state.end_state()
 		state_stack.append(current_ui_state)
-		print("Last UiState set to: " + last_state._get_debug_name())
+		if LOGGING:
+			print("Last UiState set to: " + last_state._get_debug_name())
 		current_ui_state = null
 	var script = load(path)
 	current_ui_state = script.new(self, args)
@@ -53,7 +57,8 @@ func back_to_last_state():
 		printerr("Last UiState Lost")
 		state_stack.clear()
 		return
-	print("Returning to state: " + last_state._get_debug_name())
+	if LOGGING:
+		print("Returning to state: " + last_state._get_debug_name())
 	if current_ui_state:
 		current_ui_state.end_state()
 		current_ui_state = null
