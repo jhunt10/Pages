@@ -136,7 +136,7 @@ func get_shop_data()->Dictionary:
 	# After Cave
 	if shop_index >= 3:
 		shop_data['Ammo'].append("Gen_Ammo")
-		shop_data['Potions'].append("HealthPotionL")
+		shop_data['Potions'].append_array(["HealthPotionL", "ArmorPotionItem", "WardPotionItem"])
 		shop_data['Bombs'] = ["BombBasicItem", "BombColdItem", "BombFireItem", "BombShockItem", "BombPoisonItem"]
 		shop_data['Weapons'].append_array(["StoneClub_Weapon", "FireSword_Weapon", "IceKnife_Weapon"])
 		shop_data['Shields'].append("TowerShield")

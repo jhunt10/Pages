@@ -44,9 +44,7 @@
 					"MissileKey": "ThrownItemMissile",
 					"TargetKey": "Target1",
 					"ItemTagFilter": {
-						"RequireAllTags": [
-							"Throwable"
-						]
+						"RequireAllTags": []
 					}
 				}
 			},
@@ -167,7 +165,7 @@
 		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
 		"!ParentKey": "#BaseThrowItemPage",
 		"#ObjDetails": {
-			"Description": "Select a @@#Tag:Bomb Item@@ from your bag and throw it like a @@#Color:Missile@@ at @@#TrgParm:TargetParam:TargetType@@ in range.",
+			"Description": "Select a @@#Tag:Bomb@@ from your bag and throw it at @@#TrgParm:TargetParam:TargetType@@ in range.",
 			"DisplayName": "Throw Bomb",
 			"LargeIcon": "Sprites/ThrowBomb_Icon.png",
 			"ObjectType": "Item",
@@ -185,7 +183,12 @@
 		"ActionData":{
 			"SubActions": {
 				"SpawnItemMissile": {
-					"SelectionDesc": "Select a Bomb to throw."
+					"SelectionDesc": "Select a Bomb to throw.",
+					"ItemTagFilter": {
+						"RequireAllTags": [
+							"Bomb"
+						]
+					}
 				}
 			}
 		},
@@ -200,7 +203,7 @@
 		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemAction.gd",
 		"!ParentKey": "#BaseThrowItemPage",
 		"#ObjDetails": {
-			"Description": "Select a @@#Tag:Potion Item@@ from your bag and throw it like a @@#Color:Missile@@ at @@#TrgParm:TargetParam:TargetType@@ in range.",
+			"Description": "Select a @@#Tag:Potion@@ from your bag and throw it at a @@#TrgParm:TargetParam:TargetType@@ in range.",
 			"DisplayName": "Throw Potion",
 			"LargeIcon": "Sprites/ThrowPotion_Icon.png",
 			"ObjectType": "Item",
@@ -221,9 +224,17 @@
 			"Value": 100.0
 		},
 		"ActionData":{
+			"Preview":{
+				"OverlaySprite": "Sprites/Throw_Overlay.png"
+			},
 			"SubActions": {
 				"SpawnItemMissile": {
-					"SelectionDesc": "Select a Potion to throw."
+					"SelectionDesc": "Select a Potion to throw.",
+					"ItemTagFilter": {
+						"RequireAllTags": [
+							"Potion"
+						]
+					}
 				}
 			}
 		},

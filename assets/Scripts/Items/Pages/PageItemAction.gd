@@ -139,26 +139,32 @@ func sort_subacts_ascending(a, b):
 ########################
 
 func get_qued_icon(turn_index:int, que:ActionQueHolder, override_actor:BaseActor =  null)->Texture2D:
+	var icon = null
 	# If qued by a Carrier Actor, we need to use thier ActionQue
-	if action_data.get("Preview", {}).get("UseDynamicIcons", false):
-		var turn_data = que.get_data_for_turn(turn_index)
-		var icon = turn_data.on_que_data.get("OverrideQueIcon", null)
-		if icon:
-			return icon
 	var use_actor = override_actor
 	if use_actor == null and has_holding_actor():
 		use_actor = get_holding_actor()
-	var equip_slot = action_data.get("Preview", {}).get("UseEquipmentIcon", null)
-	if equip_slot:
-		var equipments = use_actor.equipment.get_equipt_items_of_slot_type(equip_slot)
-		if equipments.size() > 0:
-			var equipment:BaseEquipmentItem = equipments[0]
-			var overlay_sprite = action_data.get("Preview", {}).get("OverlaySprite", '')
-			if overlay_sprite and overlay_sprite != '':
-				return SpriteCache.get_item_overlay_sprite(equipment, get_load_path().path_join(overlay_sprite))
-			else:
-				return equipment.get_small_icon()
-	return get_small_page_icon(use_actor)
+	# Use OnQue Dynamic Icon if provided
+	if action_data.get("Preview", {}).get("UseDynamicIcons", false):
+		var turn_data = que.get_data_for_turn(turn_index)
+		icon = turn_data.on_que_data.get("OverrideQueIcon", null)
+	# Get Icon from equipment
+	if icon == null and action_data.get("Preview", {}).keys().has("UseEquipmentIcon"):
+		var equip_slot = action_data.get("Preview", {}).get("UseEquipmentIcon", null)
+		if equip_slot:
+			var equipments = use_actor.equipment.get_equipt_items_of_slot_type(equip_slot)
+			if equipments.size() > 0:
+				var equipment:BaseEquipmentItem = equipments[0]
+				icon = equipment.get_large_icon()
+	# Default Icon
+	if icon == null:
+		icon = get_small_page_icon(use_actor)
+	# Add Overlay Sprite
+	var overlay_sprite = action_data.get("Preview", {}).get("OverlaySprite", '')
+	if overlay_sprite and overlay_sprite != '':
+		return SpriteCache.build_overlay_sprite(icon, get_load_path().path_join(overlay_sprite))
+	else:
+		return icon
 
 # Should Page be duplicated in the ActionQueInput when merged players have multiple copies
 # Naive Actions like "Move XXX" should not be duplicated

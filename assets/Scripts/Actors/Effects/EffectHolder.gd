@@ -105,7 +105,6 @@ func get_effects_with_key(effect_key:String)->Array:
 var _removing_effect_id
 var _remove_effect_queue = []
 func remove_effect(effect:BaseEffect, supress_signal:bool=false):
-	printerr("remove_effect(%s)" %[effect.Id])
 	# Skip if already removing
 	if _removing_effect_id == effect.Id:
 		return
@@ -124,8 +123,8 @@ func remove_effect(effect:BaseEffect, supress_signal:bool=false):
 			effect.on_delete()
 		# Clean from data
 		_effects.erase(_removing_effect_id)
-		
-		print("EffectHolder.remove_effect: Deleted Effect '%s' from actor '%s'." % [_removing_effect_id, _actor.Id])
+		if LOGGING:
+			print("EffectHolder.remove_effect: Deleted Effect '%s' from actor '%s'." % [_removing_effect_id, _actor.Id])
 		for trigger in _triggers_to_effect_ids.keys():
 			if _triggers_to_effect_ids[trigger].has(_removing_effect_id):
 				_triggers_to_effect_ids[trigger].erase(_removing_effect_id)

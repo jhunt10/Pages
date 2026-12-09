@@ -146,7 +146,6 @@ func delete_at_que_index(que_index):
 	self.delete_at_turn_index(turn_index)
 
 func delete_at_turn_index(turn_index):
-	print("Delete at :" + str(turn_index))
 	var available_action_pages_changed = false
 	var deleted_action_id = _current_que.get_action_id_for_turn(turn_index)
 	

@@ -161,6 +161,11 @@ func set_actor(actor:BaseActor):
 var _last_right_page_index = 0
 func _on_right_page_option_select(index:int, key:String):
 	inventory_container.set_character_menu_context(key)
+	
+	if key == "Page":
+		tab_container.current_tab = 0
+	if key == "Supplies":
+		tab_container.current_tab = 1
 	#if index < 3:
 		#var option = inventory_option_button.get_item_text(index)
 		#if option == "Pages":

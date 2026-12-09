@@ -18,7 +18,7 @@ func use_in_combat(_actor:BaseActor, target, game_state:GameStateData):
 	var target_actors = []
 	if target is BaseActor:
 		target_actors = [target]
-	if target is MapSpot:
+	if target is MapPos:
 		target_actors = game_state.get_actors_at_pos(target)
 	var effect_datas = supply_item_data.get("EffectDatas", {})
 	for target_actor:BaseActor in target_actors:

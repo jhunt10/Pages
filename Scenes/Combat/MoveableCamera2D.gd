@@ -11,8 +11,8 @@ signal panning_finished
 var freeze:bool:
 	set(val):
 		freeze = val
-		if freeze: printerr("****** Freezing Camera")
-		else: printerr("****** UNFreezing Camera")
+		#if freeze: printerr("****** Freezing Camera")
+		#else: printerr("****** UNFreezing Camera")
 
 var locked_for_cut_scene:bool = false
 

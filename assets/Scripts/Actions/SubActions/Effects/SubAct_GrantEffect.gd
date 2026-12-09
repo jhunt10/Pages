@@ -34,8 +34,9 @@ func do_thing(parent_action:PageItemAction, subaction_data:Dictionary, que_exe_d
 	#TODO: Resist chance
 	if subaction_data.has('EffectData'):
 		effect_data = subaction_data['EffectDataDef']
+	var source_actor = parent_action.get_holding_actor()
 	for target:BaseActor in targets:
-		EffectHelper.create_effect(target, actor, effect_key, effect_data, game_state)
+		EffectHelper.create_effect(target, source_actor, effect_key, effect_data, game_state)
 	return BaseSubAction.Success
 
 ## This exist because I was dumb and made two ways to reference effect key

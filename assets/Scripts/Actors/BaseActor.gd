@@ -243,7 +243,7 @@ func _on_health_change():
 var suppress_equipment_changed:bool = false
 
 func on_held_items_change(item_holder_name:String, change_data:Dictionary):
-	print("ItemChange: %s %s %s" % [self._id, item_holder_name, change_data])
+	#print("ItemChange: %s %s %s" % [self._id, item_holder_name, change_data])
 	var holder:BaseItemHolder = null
 	if item_holder_name == equipment.get_holder_name():
 		holder = equipment

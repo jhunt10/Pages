@@ -48,7 +48,8 @@ static func _create_effect(
 	)->BaseEffect:
 	if not EffectHelper.is_creating_effect:
 		printerr("\n\nDepreciated: Effect created outside of EffectHelper! Use EffectHelper.create_effect instead.\n\n")
-	print("Creating Effect: %s on actor %s" %[key, actor.Id])
+	if LOGGING:
+		print("Creating Effect: %s on actor %s" %[key, actor.Id])
 	
 	var effect_data = data.duplicate()
 	

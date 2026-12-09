@@ -14,7 +14,7 @@ func use_in_combat(actor:BaseActor, target, game_state:GameStateData):
 	var target_actors = []
 	if target is BaseActor:
 		target_actors = [target]
-	if target is MapSpot:
+	if target is MapPos:
 		target_actors = game_state.get_actors_at_pos(target)
 	var heal_data = supply_item_data.get("HealData", {})
 	var base_heal_val = heal_data.get("HealValue", 0)
