@@ -1,0 +1,62 @@
+{
+    "MapKey": "CityMap",
+    "MapName":"The City",
+    "Description":"The City",
+	"IsTestingMap": true,
+    "MapScene": "city_map.tscn",
+    "SortOrder": 5,
+    "StartingPhase": "InitSpawn",
+	"LootData": {
+		"GoldChestMapping": {
+			"CityChest": "HealthPotionL"
+		},
+		"SilverDropItemsSet": {
+				"Gen_Ammo": 3,
+				"HealthPotionL": 3,
+				"HealthPotionM": 2,
+				"Mag_Ammo": 2,
+				"Phy_Ammo": 2,
+				"Money:100": 2,
+				"Money:200": 1
+		}
+	},
+	"TeamData": {
+		"Players": {
+			"DisplayName": "Friendly",
+			"Enemies": ["Hostile"],
+			"Allies": []
+		},
+		"Decor": {
+			"DisplayName": "Neutral",
+			"Enemies": [],
+			"Allies": []
+		},
+		"Hostile":{
+			"DisplayName": "Enemies",
+			"Enemies": ["Players"],
+			"Allies": []
+		}
+	},
+	"PhaseDatas": {
+		"InitSpawn": {
+			"PhaseType": "SpawnEnemy",
+			"NextPhase": "CombatPhase1",
+			"MarkerMap": "InitEnemySpawnMap",
+			"EnemySet": {
+                "Zombie_Actor": {
+                    "Weight": 10,
+                    "IsUnique": false
+                }
+			}
+		},
+		"CombatPhase1": {
+			"GoalText": "Testing",
+			"PhaseType": "Combat",
+			"NextPhase": "END",
+			"EndRoundPhase": "SpawerPhase",
+            "CombatCondition": {
+                "ConditionKey": "Endless"
+            }
+		}
+	}
+}

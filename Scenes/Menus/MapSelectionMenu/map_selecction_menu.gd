@@ -32,7 +32,7 @@ func _build_options():
 	for sorted_data in sorted_map_array:
 		var map_key = sorted_data.get("MapKey")
 		var new_button:CampOptionButton = premade_option_button.duplicate()
-		var disabled = index >= StoryState._story_stage_index +1
+		var disabled = false #index >= StoryState._story_stage_index +1
 		if disabled:
 			has_maps_left_to_unlock = true
 			new_button.disabled = true
