@@ -121,26 +121,45 @@ func set_facing_dir(dir:MapPos.Directions):
 	else:
 		return
 		
+	#offset_node.remove_child(actor_sprite)
+	#offset_node.remove_child(main_hand_node)
+	#offset_node.remove_child(off_hand_node)
 	if facing_dir == MapPos.Directions.North:
-		actor_sprite.z_index = 4
-		main_hand_node.z_index = 2
-		off_hand_node.z_index = 0
+		offset_node.move_child(off_hand_node, 0)
+		offset_node.move_child(main_hand_node, 1)
+		offset_node.move_child(actor_sprite, 2)
+		#actor_sprite.z_index = 4
+		#main_hand_node.z_index = 2
+		#off_hand_node.z_index = 0
 		main_hand_node.two_hand_z_west_override = false
 	if facing_dir == MapPos.Directions.East:
-		actor_sprite.z_index = 3
-		main_hand_node.z_index = 3
-		off_hand_node.z_index = 0
+		offset_node.move_child(off_hand_node, 0)
+		offset_node.move_child(actor_sprite, 1)
+		offset_node.move_child(main_hand_node, 2)
+		#actor_sprite.z_index = 3
+		#main_hand_node.z_index = 3
+		#off_hand_node.z_index = 0
 		main_hand_node.two_hand_z_west_override = false
 	if facing_dir == MapPos.Directions.South:
-		actor_sprite.z_index = 0
-		main_hand_node.z_index = 2
-		off_hand_node.z_index = 1
+		offset_node.move_child(actor_sprite, 0)
+		offset_node.move_child(off_hand_node, 1)
+		offset_node.move_child(main_hand_node, 2)
+		#actor_sprite.z_index = 0
+		#main_hand_node.z_index = 2
+		#off_hand_node.z_index = 1
 		main_hand_node.two_hand_z_west_override = false
 	if facing_dir == MapPos.Directions.West:
-		actor_sprite.z_index = 3
-		main_hand_node.z_index = 0
-		off_hand_node.z_index = 3
+		offset_node.move_child(main_hand_node, 0)
+		offset_node.move_child(actor_sprite, 1)
+		offset_node.move_child(off_hand_node, 2)
+		#actor_sprite.z_index = 3
+		#main_hand_node.z_index = 0
+		#off_hand_node.z_index = 3
 		main_hand_node.two_hand_z_west_override = true
+	
+	actor_sprite.z_index = 0
+	main_hand_node.z_index = 0
+	off_hand_node.z_index = 0
 	
 	if main_hand_node: main_hand_node.set_facing_dir(facing_dir)
 	if off_hand_node: off_hand_node.set_facing_dir(facing_dir)

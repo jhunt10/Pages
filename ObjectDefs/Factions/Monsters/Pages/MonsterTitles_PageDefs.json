@@ -1,0 +1,102 @@
+{
+	"MonsterMinion_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "MonsterBase_TitlePage",
+		"#ObjDetails": {
+			"Description": "Monster Minion",
+			"DisplayName": "Monster Minion",
+			"LargeIcon": "Sprites/MonsterMinionTitle_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/MonsterMinionTitle_Icon.png",
+			"SnippetDesc": "Monster Minion Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"Attack": 0,
+				"HealthMax": 30,
+				"Armor": 0,
+				"Ward": 0,
+				"Speed": 80,
+				"Mass": 60,
+				"Accuracy": 99,
+				"Evasion": 5
+			}
+		},
+		"_DefVersion": "1"
+	},
+	"MonsterBase_TitlePage": {
+		"!ObjectScript": "res://assets/Scripts/Items/Pages/PageItemTitle.gd",
+		"!ParentKey": "#BaseTitlePage",
+		"#ObjDetails": {
+			"Description": "Monster",
+			"DisplayName": "Monster",
+			"LargeIcon": "Sprites/BanditTitle_Icon.png",
+			"ObjectType": "Item",
+			"SmallIcon": "Sprites/BanditTitle_Icon.png",
+			"SnippetDesc": "Monster Title",
+			"Tags": [
+				"Title"
+			],
+			"Taxonomy": [
+				"Item",
+				"Page",
+				"Title"
+			]
+		},
+		"ItemData": {
+			"ItemType": "Page",
+			"Rarity": "Unique",
+			"Value": 50.0
+		},
+		"PageData": {
+			"AddTags": [
+			],
+			"PageRequirements": {
+				"ConflictingPages": [],
+				"IncompatiblePages": [],
+				"TitleReq": "None"
+			},
+			"SourceTitle": "",
+			"Stats": {
+				"Level": 1,
+				"PPR": 4,
+				"Attack": 0,
+				"HealthMax": 30,
+				"Armor": 30,
+				"Ward": 0,
+				"Speed": 40,
+				"Mass": 90,
+				"Accuracy": 90,
+				"CrashPower": 5,
+				"CritChance": 5,
+				"CritMod": 1.5,
+				"Evasion": 0,
+				"Resistance:Light": 150
+			}
+		},
+		"_DefVersion": "1"
+	}
+}

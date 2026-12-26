@@ -36,6 +36,7 @@ enum ANIMATIONS {None, Swing, Stab}
 @export var animation_tree:AnimationTree
 @export var hand_sprite:Sprite2D
 @export var weapon_node:ActorWeaponNode
+@export var underhand_weapon_node:Node2D
 @export var animation_speed:float = -1
 
 @export var hand_z_offset:int:
@@ -207,73 +208,101 @@ func set_facing_dir(dir):
 		facing_dir = dir
 		return # Avoid Stack Overflow
 		
-	if dir == MapPos.Directions.North:
-		if hand == HANDS.MainHand or hand == HANDS.TwoHand:
-			hand_z_offset = 0
-			weapon_z_offset = 0
-			weapon_under_hand_z_offset = 1
-			weapon_over_hand_z_offset = -1
-			if weapon_node:
-				weapon_node.flip_sprite = false
-		if hand == HANDS.OffHand:
-			hand_z_offset = 1
-			weapon_z_offset = 0
-			weapon_under_hand_z_offset = 2
-			weapon_over_hand_z_offset = 0
-			if weapon_node:
-				weapon_node.flip_sprite = true
-		if hand_sprite and hand_sprite.vframes == 4:
-			hand_sprite.frame_coords.y = 1
+	# Set Sprite Y_Index for hand sprite
+	if hand_sprite and hand_sprite.vframes == 4:
+		match dir:
+			MapPos.Directions.North:
+				hand_sprite.frame_coords.y = 1
+				if weapon_node:
+					weapon_node.flip_sprite = (hand == HANDS.OffHand)
+			MapPos.Directions.East:
+				hand_sprite.frame_coords.y = 2
+				if weapon_node:
+					weapon_node.flip_sprite = false
+			MapPos.Directions.South:
+				hand_sprite.frame_coords.y = 0
+				if weapon_node:
+					weapon_node.flip_sprite = hand == HANDS.OffHand
+			MapPos.Directions.West:
+				hand_sprite.frame_coords.y = 3
+				if weapon_node:
+					weapon_node.flip_sprite = false
+	if hand_sprite and weapon_node and underhand_weapon_node:
+		if dir == MapPos.Directions.North:
+			self.move_child(weapon_node, 0)
+			self.move_child(hand_sprite, 1)
+			self.move_child(underhand_weapon_node, 2)
+			#if hand == HANDS.MainHand or hand == HANDS.TwoHand:
+				#hand_z_offset = 0
+				#weapon_z_offset = 0
+				#weapon_under_hand_z_offset = 1
+				#weapon_over_hand_z_offset = -1
+			#if hand == HANDS.OffHand:
+				#self.move_child(weapon_node, 0)
+				#self.move_child(hand_sprite, 1)
+				#self.move_child(underhand_weapon_node, 2)
+				#hand_z_offset = 1
+				#weapon_z_offset = 0
+				#weapon_under_hand_z_offset = 2
+				#weapon_over_hand_z_offset = 0
+		
+		if dir == MapPos.Directions.East:
+			if hand == HANDS.MainHand or hand == HANDS.TwoHand:
+				self.move_child(underhand_weapon_node, 0)
+				self.move_child(hand_sprite, 1)
+				self.move_child(weapon_node, 2)
+				#hand_z_offset = 1
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = -1
+				#weapon_over_hand_z_offset = 1
+			if hand == HANDS.OffHand:
+				self.move_child(weapon_node, 0)
+				self.move_child(hand_sprite, 1)
+				self.move_child(underhand_weapon_node, 2)
+				#hand_z_offset = 0
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = 2
+				#weapon_over_hand_z_offset = 0
+		
+		if dir == MapPos.Directions.South:
+			if hand_sprite == null:
+				var t = true
+			self.move_child(underhand_weapon_node, 0)
+			self.move_child(hand_sprite, 1)
+			self.move_child(weapon_node, 2)
+			#if hand == HANDS.MainHand or hand == HANDS.TwoHand:
+				#hand_z_offset = 0
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = -1
+				#weapon_over_hand_z_offset = 1
+			#if hand == HANDS.OffHand:
+				#hand_z_offset = 0
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = -1
+				#weapon_over_hand_z_offset = 1
+		
+		if dir == MapPos.Directions.West:
+			if hand == HANDS.MainHand:
+				self.move_child(weapon_node, 0)
+				self.move_child(hand_sprite, 1)
+				self.move_child(underhand_weapon_node, 2)
+				#hand_z_offset = 0
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = -1
+				#weapon_over_hand_z_offset = 1
+			if hand == HANDS.OffHand or hand == HANDS.TwoHand:
+				self.move_child(underhand_weapon_node, 0)
+				self.move_child(hand_sprite, 1)
+				self.move_child(weapon_node, 2)
+				#hand_z_offset = 0
+				#weapon_z_offset = 1
+				#weapon_under_hand_z_offset = -1
+				#weapon_over_hand_z_offset = 1
 	
-	if dir == MapPos.Directions.East:
-		if weapon_node:
-			weapon_node.flip_sprite = false
-		if hand == HANDS.MainHand or hand == HANDS.TwoHand:
-			hand_z_offset = 1
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = -1
-			weapon_over_hand_z_offset = 1
-		if hand == HANDS.OffHand:
-			hand_z_offset = 0
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = 2
-			weapon_over_hand_z_offset = 0
-		if hand_sprite and hand_sprite.vframes == 4:
-			hand_sprite.frame_coords.y = 2
-	
-	if dir == MapPos.Directions.South:
-		if hand == HANDS.MainHand or hand == HANDS.TwoHand:
-			hand_z_offset = 0
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = -1
-			weapon_over_hand_z_offset = 1
-			if weapon_node:
-				weapon_node.flip_sprite = false
-		if hand == HANDS.OffHand:
-			hand_z_offset = 0
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = -1
-			weapon_over_hand_z_offset = 1
-			if weapon_node:
-				weapon_node.flip_sprite = true
-		if hand_sprite and hand_sprite.vframes == 4:
-			hand_sprite.frame_coords.y = 0
-	
-	if dir == MapPos.Directions.West:
-		if weapon_node:
-			weapon_node.flip_sprite = false
-		if hand == HANDS.MainHand:
-			hand_z_offset = 0
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = -1
-			weapon_over_hand_z_offset = 1
-		if hand == HANDS.OffHand or hand == HANDS.TwoHand:
-			hand_z_offset = 0
-			weapon_z_offset = 1
-			weapon_under_hand_z_offset = -1
-			weapon_over_hand_z_offset = 1
-		if hand_sprite and hand_sprite.vframes == 4:
-			hand_sprite.frame_coords.y = 3
+	hand_z_offset = 0
+	weapon_z_offset = 0
+	weapon_under_hand_z_offset = 0
+	weapon_over_hand_z_offset = 0
 	
 	if animation_tree:
 		animation_tree.set("parameters/Idel/blend_position", dir)

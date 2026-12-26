@@ -126,9 +126,9 @@ static func roll_for_damage(
 	# --- Damage Calc Order ---
 	# 1) Get applied power
 	# 2) Raw damage = attack_power * applied power
-	# 3) Apply Armor/Ward resuction
 	# 4) Apply Damage MOds
 	# 5) Apply DamageType Resistances
+	# 3) Apply Armor/Ward reduction
 	# 5) Resolve Crit and Block
 	
 	
@@ -136,6 +136,8 @@ static func roll_for_damage(
 	var max_power = float(damage_event.attack_power + damage_event.attack_power_range) / 100.0
 	var min_power = float(damage_event.attack_power - damage_event.attack_power_range) / 100.0
 	damage_event.applied_power = roll_flat_range(min_power, max_power) * damage_event.attack_power_scale
+	var working_damage = damage_event.base_damage * damage_event.applied_power
+	damage_event.raw_damage = working_damage
 	
 	#var min_test = 99
 	#var max_test = -99
@@ -156,26 +158,6 @@ static func roll_for_damage(
 	#for i in range(11):
 		#if counts.keys().has(str(i)+".0"):
 			#printerr("%s: %s" % [i, counts[str(i)+".0"]])
-		
-	# Get Damage Resistance
-	damage_event.defender_resistance = defender.stats.get_damage_resistance(damage_event.damage_type)
-	var resistance_reduction = 1.0 - (float(damage_event.defender_resistance) / 100.0)
-	
-	
-	# Get the defend's Armor or Ward
-	if damage_event.defense_type == DamageEvent.DefenseType.Armor:
-		damage_event.defense_value = defender.stats.get_stat('Armor')
-	if damage_event.defense_type == DamageEvent.DefenseType.Ward:
-		damage_event.defense_value = defender.stats.get_stat('Ward')
-	damage_event.defense_reduction = 1.0 - (float(damage_event.defense_value) / 100.0)
-	
-	# Raw Damage
-	var working_damage = damage_event.base_damage * damage_event.applied_power
-	damage_event.raw_damage = working_damage
-	
-	# Apply armor
-	working_damage = working_damage * damage_event.defense_reduction
-	damage_event.damage_after_armor = working_damage
 	
 	# Apply mods
 	var add_to = 0.0
@@ -185,11 +167,22 @@ static func roll_for_damage(
 			add_to += mod.get("Value", 0)
 		if mod.get("ModType") == "Scale":
 			scale_by *= mod.get("Value", 1)
-		
 	working_damage  = (working_damage + add_to) * scale_by
 	damage_event.damage_after_mods = working_damage
 	
-	# Apply Resistance
+	# Apply the defend's Armor or Ward
+	if damage_event.defense_type == DamageEvent.DefenseType.Armor:
+		damage_event.defense_value = defender.stats.get_stat('Armor')
+	if damage_event.defense_type == DamageEvent.DefenseType.Ward:
+		damage_event.defense_value = defender.stats.get_stat('Ward')
+	damage_event.defense_reduction = 1.0 - (float(damage_event.defense_value) / 100.0)
+	working_damage = working_damage * damage_event.defense_reduction
+	damage_event.damage_after_armor = working_damage
+	
+		
+	# Apply Damage Resistance
+	damage_event.defender_resistance = defender.stats.get_damage_resistance(damage_event.damage_type)
+	var resistance_reduction = 1.0 - (float(damage_event.defender_resistance) / 100.0)
 	working_damage = working_damage * resistance_reduction
 	damage_event.damage_after_resistance = working_damage
 	

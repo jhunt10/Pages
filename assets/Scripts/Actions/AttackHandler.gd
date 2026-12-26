@@ -285,8 +285,9 @@ static func _roll_damage_for_attack_event( attack_event:AttackEvent, game_state:
 			# Do not add DamageEvent if evaded (we just needed to see if it would heal)
 			if atk_sub_event.is_evade:
 				continue
+			
 			# Was Blocked
-			elif atk_sub_event.is_blocked:
+			if atk_sub_event.is_blocked:
 				var block_redux = (100.0 - atk_sub_event.defender_block_mod) / 100.0
 				damage_event.final_damage = damage_event.final_damage * block_redux
 			# Was Crit

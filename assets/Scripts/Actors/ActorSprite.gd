@@ -61,7 +61,7 @@ func _build_sprite_sheet():
 	
 	var body_texture:Texture2D = SpriteCache.get_sprite(sprite_path+".png", true)
 	if !body_texture:
-		printerr("Failed to find boday texture: %s" % [sprite_path])
+		printerr("Failed to find body texture: %s" % [sprite_path])
 		_cached_body_sprite = SpriteCache._get_no_sprite()
 		_cached_portrait = SpriteCache._get_no_sprite()
 		return

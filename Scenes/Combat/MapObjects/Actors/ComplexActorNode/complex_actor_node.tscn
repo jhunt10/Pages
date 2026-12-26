@@ -357,10 +357,9 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_vvjqf")
 
 [node name="ActorNode" type="Node2D" unique_id=1084358338 node_paths=PackedStringArray("main_hand_node", "off_hand_node", "tombstone_sprite", "tombstone_portrait_sprite", "vfx_holder", "aura_holder", "actor_sprite", "path_arrow", "actor_motion_node", "offset_node", "damage_animation_player", "body_animation", "awareness_display")]
-y_sort_enabled = true
 material = SubResource("ShaderMaterial_vvjqf")
 script = ExtResource("1_wfbib")
-editing_facing_direction = 2
+editing_facing_direction = 1
 main_hand_node = NodePath("ActorMotionNode/ActorSpriteNode/OffsetNode/MainHandNode")
 off_hand_node = NodePath("ActorMotionNode/ActorSpriteNode/OffsetNode/OffHandNode")
 tombstone_sprite = NodePath("TombStoneSprite")
@@ -403,23 +402,27 @@ use_parent_material = true
 material = SubResource("ShaderMaterial_wmkvr")
 position = Vector2(0, -16)
 
+[node name="OffHandNode" parent="ActorMotionNode/ActorSpriteNode/OffsetNode" unique_id=913773633 instance=ExtResource("3_dpgwv")]
+visible = false
+z_index = 1
+hand = 1
+facing_dir = 1
+weapon_under_hand_z_offset = -1
+weapon_over_hand_z_offset = 1
+
 [node name="ActorSprite" type="Sprite2D" parent="ActorMotionNode/ActorSpriteNode/OffsetNode" unique_id=2081949340]
 use_parent_material = true
 texture = ExtResource("3_bgyq5")
 hframes = 12
 vframes = 4
 script = ExtResource("3_ltbfj")
-direction = 2
+direction = 1
 
 [node name="MainHandNode" parent="ActorMotionNode/ActorSpriteNode/OffsetNode" unique_id=574046211 instance=ExtResource("3_dpgwv")]
 z_index = 3
-weapon_z_offset = 0
-
-[node name="OffHandNode" parent="ActorMotionNode/ActorSpriteNode/OffsetNode" unique_id=913773633 instance=ExtResource("3_dpgwv")]
-visible = false
-z_index = 1
-hand = 1
-weapon_z_offset = 0
+facing_dir = 1
+weapon_under_hand_z_offset = -1
+weapon_over_hand_z_offset = 1
 
 [node name="VFX_OffsetNode" type="Node2D" parent="ActorMotionNode/ActorSpriteNode/OffsetNode" unique_id=593476726]
 

@@ -28,7 +28,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../WeaponNode:rotation")
+tracks/1/path = NodePath("../OverHand-WeaponNode:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -40,7 +40,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../WeaponNode:scale")
+tracks/2/path = NodePath("../OverHand-WeaponNode:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -52,7 +52,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../WeaponNode:rotation_factor")
+tracks/3/path = NodePath("../OverHand-WeaponNode:rotation_factor")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -64,7 +64,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../WeaponNode:position")
+tracks/4/path = NodePath("../OverHand-WeaponNode:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -76,7 +76,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../WeaponNode:main_hand_position")
+tracks/5/path = NodePath("../OverHand-WeaponNode:main_hand_position")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -88,7 +88,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../WeaponNode:two_hand_offset")
+tracks/6/path = NodePath("../OverHand-WeaponNode:two_hand_offset")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -529,7 +529,7 @@ states/SwingReady/position = Vector2(621, -30)
 transitions = ["Start", "Idel", SubResource("AnimationNodeStateMachineTransition_wunu1"), "Idel", "SwingReady", SubResource("AnimationNodeStateMachineTransition_83kmq"), "SwingMotion", "Idel", SubResource("AnimationNodeStateMachineTransition_br30j"), "SwingCancel", "Idel", SubResource("AnimationNodeStateMachineTransition_4nla6"), "Idel", "StabReady", SubResource("AnimationNodeStateMachineTransition_f7fpi"), "StabReady", "StabMotion", SubResource("AnimationNodeStateMachineTransition_od8kq"), "StabReady", "StabCancel", SubResource("AnimationNodeStateMachineTransition_ro0k6"), "StabCancel", "Idel", SubResource("AnimationNodeStateMachineTransition_ufpmg"), "StabMotion", "Idel", SubResource("AnimationNodeStateMachineTransition_nnpx6"), "SwingReady", "SwingMotion", SubResource("AnimationNodeStateMachineTransition_8wuix"), "SwingReady", "SwingCancel", SubResource("AnimationNodeStateMachineTransition_npxte"), "RaiseCancel", "Idel", SubResource("AnimationNodeStateMachineTransition_peejm"), "RaiseMotion", "Idel", SubResource("AnimationNodeStateMachineTransition_wcawc"), "RaiseReady", "RaiseMotion", SubResource("AnimationNodeStateMachineTransition_3jdai"), "RaiseReady", "RaiseCancel", SubResource("AnimationNodeStateMachineTransition_rra1o"), "Idel", "RaiseReady", SubResource("AnimationNodeStateMachineTransition_50hd5")]
 graph_offset = Vector2(0, -108.949)
 
-[node name="HandNode" type="Node2D" unique_id=18670853 node_paths=PackedStringArray("animation_tree", "hand_sprite", "weapon_node")]
+[node name="HandNode" type="Node2D" unique_id=18670853 node_paths=PackedStringArray("animation_tree", "hand_sprite", "weapon_node", "underhand_weapon_node")]
 use_parent_material = true
 script = ExtResource("1_dwep3")
 facing_dir = 2
@@ -539,11 +539,48 @@ off_hand_sprite_sheet = ExtResource("3_gcbji")
 two_hand_sprite_sheet = ExtResource("4_g18fh")
 animation_tree = NodePath("AnimationTree")
 hand_sprite = NodePath("HandSprite")
-weapon_node = NodePath("WeaponNode")
+weapon_node = NodePath("OverHand-WeaponNode")
+underhand_weapon_node = NodePath("UnderHand-WeaponMirror")
 animation_speed = 1.0
-weapon_z_offset = 1
-weapon_under_hand_z_offset = -1
-weapon_over_hand_z_offset = 1
+
+[node name="UnderHand-WeaponMirror" type="Node2D" parent="." unique_id=1512322350]
+position = Vector2(-4, 14)
+
+[node name="WeaponUnderHandSprite" type="Sprite2D" parent="UnderHand-WeaponMirror" unique_id=1505952420]
+show_behind_parent = true
+z_as_relative = false
+use_parent_material = true
+texture = ExtResource("10_c1uko")
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="HandSprite" type="Sprite2D" parent="." unique_id=1904991132]
+z_as_relative = false
+use_parent_material = true
+texture = ExtResource("2_3tedl")
+hframes = 12
+vframes = 4
+
+[node name="OverHand-WeaponNode" type="Node2D" parent="." unique_id=1747095082 node_paths=PackedStringArray("mirror_node", "overhand_weapon_sprite", "underhand_weapon_sprite")]
+z_as_relative = false
+use_parent_material = true
+position = Vector2(-4, 14)
+script = ExtResource("2_ga04f")
+mirror_node = NodePath("../UnderHand-WeaponMirror")
+main_hand_position = Vector2(-4, 14)
+two_hand_offset = Vector2(-4, 0)
+overhand_weapon_sprite = NodePath("WeaponOverHandSprite")
+underhand_weapon_sprite = NodePath("../UnderHand-WeaponMirror/WeaponUnderHandSprite")
+rotation_factor = 1.0
+
+[node name="WeaponOverHandSprite" type="Sprite2D" parent="OverHand-WeaponNode" unique_id=2122447759]
+z_as_relative = false
+use_parent_material = true
+texture = ExtResource("10_c1uko")
+hframes = 2
+vframes = 2
+frame = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1551775143]
 root_node = NodePath("../HandSprite")
@@ -553,39 +590,6 @@ libraries/weapon_raise = ExtResource("6_oogit")
 libraries/weapon_stab = ExtResource("7_qybst")
 libraries/weapon_swing = ExtResource("8_1q6ng")
 speed_scale = 0.1
-
-[node name="WeaponNode" type="Node2D" parent="." unique_id=1747095082 node_paths=PackedStringArray("overhand_weapon_sprite", "underhand_weapon_sprite")]
-z_index = 1
-use_parent_material = true
-position = Vector2(-4, 14)
-script = ExtResource("2_ga04f")
-main_hand_position = Vector2(-4, 14)
-two_hand_offset = Vector2(-4, 0)
-overhand_weapon_sprite = NodePath("WeaponOverHandSprite")
-underhand_weapon_sprite = NodePath("WeaponUnderHandSprite")
-rotation_factor = 1.0
-
-[node name="WeaponUnderHandSprite" type="Sprite2D" parent="WeaponNode" unique_id=1505952420]
-z_index = -1
-use_parent_material = true
-texture = ExtResource("10_c1uko")
-hframes = 2
-vframes = 2
-frame = 2
-
-[node name="WeaponOverHandSprite" type="Sprite2D" parent="WeaponNode" unique_id=2122447759]
-z_index = 1
-use_parent_material = true
-texture = ExtResource("10_c1uko")
-hframes = 2
-vframes = 2
-frame = 1
-
-[node name="HandSprite" type="Sprite2D" parent="." unique_id=1904991132]
-use_parent_material = true
-texture = ExtResource("2_3tedl")
-hframes = 12
-vframes = 4
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=1259395554]
 root_node = NodePath("../HandSprite")

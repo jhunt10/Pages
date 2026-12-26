@@ -4,12 +4,6 @@ extends Node2D
 
 const LOGGING = false
 
-#var parent_sprite:Sprite2D:
-	#get:
-		#if !parent_sprite:
-			#parent_sprite =  $".."
-		#return parent_sprite
-
 var animation:AnimationPlayer:
 	get: 
 		if !animation:
@@ -23,6 +17,11 @@ var animation:AnimationPlayer:
 			self.modulate = Color.RED
 		else:
 			self.modulate = Color.WHITE
+
+# Always copies global transform of this node
+# Keeps, overhand sprite position in sync
+@export var mirror_node:Node2D
+
 @export var hand:ActorHandNode.HANDS:
 	set(val):
 		hand = val
@@ -30,7 +29,6 @@ var animation:AnimationPlayer:
 			main_hand_position = main_hand_position
 			self.flip_sprite = false
 		if hand == ActorHandNode.HANDS.OffHand:
-			#off_hand_offset = off_hand_offset
 			self.flip_sprite = true
 		if hand == ActorHandNode.HANDS.TwoHand:
 			two_hand_offset = two_hand_offset
@@ -50,47 +48,41 @@ var animation:AnimationPlayer:
 			else:
 				overhand_weapon_sprite.scale = Vector2(1,1)
 				underhand_weapon_sprite.scale = Vector2(1,1)
-#@export var unflip_offhand:bool:
-	#set(val):
-		##print("SetFlip: ")
-		#unflip_offhand = val
-		#if overhand_weapon_sprite:
-			#if flip_sprite and !unflip_offhand:
-				#overhand_weapon_sprite.scale = Vector2(-1,1)
-				#underhand_weapon_sprite.scale = Vector2(-1,1)
-			#else:
-				#overhand_weapon_sprite.scale = Vector2(1,1)
-				#underhand_weapon_sprite.scale = Vector2(1,1)
 		
-#@export var hand_name:String
 @export var main_hand_position:Vector2:
 	set(val):
 		if LOGGING: print("Set MainHand Pos")
 		main_hand_position = val
 		if not edit_mode and hand == ActorHandNode.HANDS.MainHand:
+			#overhand_weapon_sprite.position = main_hand_position
+			#underhand_weapon_sprite.position = main_hand_position
 			self.position = main_hand_position
 		elif edit_mode and hand != ActorHandNode.HANDS.MainHand:
+			#overhand_weapon_sprite.position = main_hand_position
+			#underhand_weapon_sprite.position = main_hand_position
 			self.position = main_hand_position
 		elif hand == ActorHandNode.HANDS.OffHand:
 			self.position.y = main_hand_position.y
+			
 			if flip_sprite:
+				#overhand_weapon_sprite.position = -main_hand_position
+				#underhand_weapon_sprite.position = -main_hand_position
 				self.position.x = -main_hand_position.x
 			else:
 				self.position.x = main_hand_position.x
-			
-#@export var off_hand_offset:Vector2:
-	#set(val):
-		#off_hand_offset = val
-		##if hand == ActorHandNode.HANDS.OffHand:
-			##if LOGGING: 
-			##print("Set OffHand Pos: %s | Val: %s | MHPos: %s" % [hand, val, main_hand_position])
-			##self.position = main_hand_position + off_hand_offset
+				#overhand_weapon_sprite.position = main_hand_position
+				#underhand_weapon_sprite.position = main_hand_position
+		if mirror_node:
+			mirror_node.global_transform = self.global_transform
+			mirror_node.visible = self.visible
 @export var two_hand_offset:Vector2:
 	set(val):
 		if LOGGING: print("Set Two Pos")
 		two_hand_offset = val
 		if hand == ActorHandNode.HANDS.TwoHand:
 			self.position = main_hand_position - two_hand_offset
+			#overhand_weapon_sprite.position = main_hand_position - two_hand_offset
+			#underhand_weapon_sprite.position = main_hand_position - two_hand_offset
 
 @export var overhand_weapon_sprite:Sprite2D
 @export var underhand_weapon_sprite:Sprite2D
@@ -145,15 +137,11 @@ func _notification(what):
 			if edit_mode:
 				if hand == ActorHandNode.HANDS.MainHand:
 					main_hand_position = self.position
-				#elif  hand == ActorHandNode.HANDS.OffHand:
-					#off_hand_offset = main_hand_position - self.position
 				elif  hand == ActorHandNode.HANDS.TwoHand:
-					two_hand_offset = main_hand_position - self.position
-			#else:
-				#if  hand == HANDS.OffHand:
-					#self.position = self.position - off_hand_offset
-				#elif  hand == HANDS.TwoHand:
-					#self.position = self.position - two_hand_offset
+					two_hand_offset = main_hand_position -self.position
+		if mirror_node:
+			mirror_node.global_transform = self.global_transform
+			mirror_node.visible = self.visible
 			
 
 func set_weapon(weapon:BaseWeaponEquipment):
